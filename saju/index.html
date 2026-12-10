@@ -297,9 +297,7 @@ var ZW_BR=["자","축","인","묘","진","사","오","미","신","유","술","�
     var h='<option value="-1">시를 모릅니다 (시주 제외)</option>';
     for(var i=0;i<24;i++){
       var hb=Math.floor((i+1)/2)%12;
-      var range=(hb===0)?(i===23?"23~24시 (자시)":"00~01시 (자시)"):
-        (function(){var s=(hb*2-1+24)%24; return (s<10?"0":"")+s+"~"+((s+2)%24<10?"0":"")+((s+2)%24)+"시 ("+ZW_BR[hb]+"시)";})();
-      h+='<option value="'+i+'">'+range+'</option>';
+      h+='<option value="'+i+'">'+(i<10?'0':'')+i+'시 ('+ZW_BR[hb]+'시)</option>';
     }
     $('hr').innerHTML=h;
     $('hr').value="12";
