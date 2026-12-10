@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>급식·식당 위생·원가 일일 점검표 | 금천 웹앱</title>
+<meta name="description" content="급식·식당 하루 위생 점검을 원터치로 체크하고 기기에 저장, A4로 인쇄·PDF 저장하는 일일 점검표입니다.">
+<meta name="theme-color" content="#221b16">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fbf8f3;--ink:#241d17;--sub:#6f6257;--line:#e6ddcf;--card:#fff;--gold:#b8862b;--gold-soft:#f3e7cd;--ok:#1f7a4d;--bad:#c0392b;--warn:#c07a12}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:34px}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:#221b16;color:#f7efe1}
+.bar a{color:#e8d6b3;text-decoration:none;font-size:13px;flex:0 0 auto}
+.bar h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(40,30,20,.04)}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:7px}
+.card h2 span.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.card h2 em{font-style:normal;font-size:11.5px;color:var(--sub);font-weight:500;margin-left:auto}
+.f{margin-bottom:10px}
+.f:last-child{margin-bottom:0}
+.f label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px;font-weight:600}
+.f input,.f textarea{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#fdfbf7;border:1px solid var(--line);border-radius:10px;padding:10px 11px}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(184,134,43,.13)}
+.two{display:flex;gap:9px}.two>.f{flex:1 1 0;min-width:0}
+.sum{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:12px}
+.sum div{flex:1 1 0;background:#fff;padding:11px 8px;text-align:center}
+.sum b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.sum span{font-size:11px;color:var(--sub)}
+.sum .v-ok b{color:var(--ok)} .sum .v-bad b{color:var(--bad)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.btns button{font-family:inherit;font-size:13.5px;font-weight:700;border-radius:12px;padding:12px 8px;border:1px solid var(--line);background:#fff;color:#3d3229}
+.btns button.primary{background:#221b16;color:#f7e9cf;border-color:#221b16}
+.btns button.wide{grid-column:1 / -1}
+.btns button:active{transform:scale(.985)}
+.it{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3ece1}
+.it:last-child{border-bottom:0}
+.it .txt{flex:1 1 auto;font-size:14px;min-width:0;line-height:1.35}
+.it .txt small{display:block;font-size:11px;color:var(--sub);margin-top:2px}
+.pick{display:flex;gap:5px;flex:0 0 auto}
+.pick button{font-family:inherit;width:38px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fdfbf7;color:#9a8b7c;font-size:13px;font-weight:700}
+.pick button[aria-pressed=true][data-v=ok]{background:#e7f6ee;border-color:#9dd4b6;color:#1f7a4d}
+.pick button[aria-pressed=true][data-v=bad]{background:#fdeceb;border-color:#f0b6b1;color:#c0392b}
+.temp{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f3ece1}
+.temp:last-child{border-bottom:0}
+.temp .txt{flex:1 1 auto;font-size:14px;min-width:0}
+.temp .txt small{display:block;font-size:11px;color:var(--sub)}
+.temp input{width:78px;text-align:right;font-family:inherit;font-size:15px;font-weight:700;background:#fdfbf7;border:1px solid var(--line);border-radius:9px;padding:8px 9px;-moz-appearance:textfield}
+.temp input::-webkit-outer-spin-button,.temp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tag{font-size:11px;font-weight:700;padding:4px 7px;border-radius:7px;flex:0 0 auto;min-width:44px;text-align:center;background:#f1ece3;color:#8b7d6f}
+.tag.ok{background:#e7f6ee;color:#1f7a4d}.tag.bad{background:#fdeceb;color:#c0392b}.tag.warn{background:#fdf2dd;color:#a86a0b}
+.hint{font-size:11.5px;color:#8b7d6f;line-height:1.6;margin-top:8px}
+.save{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:9px 14px;display:flex;gap:8px;align-items:center;z-index:9}
+.save span{font-size:11.5px;color:var(--sub);flex:1 1 auto}
+.save button{font-family:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:10px 14px;border:1px solid var(--line);background:#fdfbf7;color:#3d3229}
+.save button.p{background:#221b16;color:#f7e9cf;border-color:#221b16}
+.printhead{display:none}
+@media print{
+ @page{size:A4;margin:11mm 10mm}
+ body{background:#fff;padding:0;font-size:10.5pt;line-height:1.42;color:#000}
+ .bar,.btns,.save,.hint,.noprint{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .card{border:1px solid #999;border-radius:0;padding:6mm 5mm;margin:0 0 4mm;box-shadow:none;break-inside:avoid}
+ .printhead{display:block;text-align:center;border-bottom:2px solid #000;padding-bottom:4mm;margin-bottom:4mm}
+ .printhead h1{font-size:16pt;margin:0 0 2mm}
+ .printhead p{font-size:9pt;margin:0;color:#333}
+ .sum{border:1px solid #999;border-radius:0}
+ .sum div{border-right:1px solid #ccc}
+ .it,.temp{border-bottom:1px dotted #bbb;padding:3.4mm 0}
+ .pick button{display:none}
+ .mark{display:inline-block!important;font-weight:700;width:34px;text-align:center}
+ .f input,.f textarea,.temp input{border:0;border-bottom:1px solid #666;border-radius:0;background:#fff;padding:2mm 1mm;font-size:10.5pt;width:100%;color:#000}
+ .temp input{width:22mm}
+ .tag{border:1px solid #999;background:#fff!important;color:#000!important}
+ h2 em{color:#444}
+ .sig{display:flex!important}
+}
+.mark{display:none}
+.sig{display:none;gap:10mm;margin-top:6mm;font-size:10pt}
+.sig div{flex:1 1 0;border-top:1px solid #000;padding-top:2mm;text-align:center;color:#333}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../">← 전체</a><h1>위생·원가 일일 점검표</h1></div>
+<div class="wrap">
+
+  <div class="printhead">
+    <h1>급식·식당 위생·원가 일일 점검표</h1>
+    <p>식품위생법 자율점검(일일) · 금천(안중현) 양식 · 29년 급식·외식 현장 기준</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>기본 정보</h2>
+    <div class="two">
+      <div class="f"><label>점검일</label><input type="date" id="d"></div>
+      <div class="f"><label>담당자</label><input type="text" id="who" placeholder="성명" autocomplete="name"></div>
+    </div>
+    <div class="two">
+      <div class="f"><label>사업장명</label><input type="text" id="place" placeholder="예) ○○고등학교 급식소"></div>
+      <div class="f"><label>식수 / 조리 인원</label><input type="text" id="cnt" placeholder="예) 320식"></div>
+    </div>
+  </div>
+
+  <div class="sum">
+    <div><b id="s1">0/0</b><span>점검 항목</span></div>
+    <div class="v-bad"><b id="s2">0</b><span>이상</span></div>
+    <div><b id="s3">-</b><span>종합 판정</span></div>
+  </div>
+
+  <div class="btns noprint">
+    <button class="primary" id="allok">✓ 이상없음 일괄체크</button>
+    <button id="reset">새로 작성</button>
+    <button class="wide" id="print">🖨 A4 인쇄 / PDF 저장</button>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="card">
+    <h2><span class="dot"></span>특이사항·조치</h2>
+    <div class="f"><textarea id="memo" rows="4" placeholder="이상 항목의 원인과 조치, 개선 예정일 등을 적어 두세요."></textarea></div>
+    <div class="sig"><div>담당자 확인</div><div>관리책임자 확인</div></div>
+    <div class="hint noprint">입력한 내용은 이 기기의 브라우저에만 자동 저장됩니다(서버 전송 없음). 날짜를 바꾸면 그 날짜의 기록을 불러옵니다.</div>
+  </div>
+  <div class="hint noprint" style="text-align:center;padding-bottom:12px">금천(안중현) · 금풍대구탕 · ㈜다조에프앤에스 · 무료 배포용</div>
+</div>
+
+<div class="save noprint">
+  <span id="status">자동 저장됩니다</span>
+  <button id="load">불러오기</button>
+  <button class="p" id="psave">저장</button>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var DATA=[
+    {t:'A. 식자재 검수',note:'입고 즉시',items:[
+      ['입고 식자재 온도 확인','냉장 5℃ 이하 · 냉동 -18℃ 이하'],
+      ['유통기한·소비기한 확인','잔여기간 짧은 것부터 사용 표시'],
+      ['원산지·표시사항 확인','라벨·영수증 보관'],
+      ['포장 파손·이물·변색 없음',''],
+      ['검수 후 즉시 냉장·냉동 보관','검수일지 기록 포함']
+    ]},
+    {t:'B. 냉장·냉동 온도',feat:'temp',note:'℃ 직접 입력',items:[
+      {k:'f1',n:'냉장고 1',r:[0,5]},
+      {k:'f2',n:'냉장고 2',r:[0,5]},
+      {k:'fr',n:'냉동고',r:[-30,-18],hi:true},
+      {k:'fk',n:'김치·발효 냉장',r:[-1,5]}
+    ]},
+    {t:'C. 조리장 위생',items:[
+      ['손 위생·장갑·모자 착용','화장실 후·작업 전 손 씻기'],
+      ['작업대·도마·칼 세척·소독','육류·채소 도마 구분 사용'],
+      ['싱크대·배수구 청결','역류·악취 없음'],
+      ['바닥·벽 물기·기름때 없음','미끄럼 방지 상태'],
+      ['방충·방서·방조 시설 정상','방충망·쥐덫·포충등'],
+      ['쓰레기 분리·밀폐 보관','당일 배출 확인']
+    ]},
+    {t:'D. 조리·배식',items:[
+      ['중심온도 75℃ 이상 가열 확인',''],
+      ['배식 적온 준수','온식 60℃ 이상 · 냉식 5℃ 이하'],
+      ['보관식품 덮개·라벨·보관온도',''],
+      ['검식(시식) 실시 및 온도 기록','']
+    ]},
+    {t:'E. 원가·운영',feat:'cost',note:'식재료비율 직접 입력',items:[
+      ['1인 배식량 기준 준수','잔반량 확인'],
+      ['재고 선입선출·당일 사용 우선','유통기한 임박 재고 없음']
+    ]}
+  ];
+  var state={check:{},temp:{},ratio:'',target:35};
+  var KEYS=function(d){return 'gc_hygiene_'+d};
+
+  function today(){var d=new Date();var p=function(x){return (x<10?'0':'')+x};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+
+  function render(){
+    var h='';
+    DATA.forEach(function(sec,si){
+      h+='<div class="card"><h2><span class="dot"></span>'+sec.t+(sec.note?' <em>'+sec.note+'</em>':'')+'</h2>';
+      if(sec.feat==='temp'){
+        sec.items.forEach(function(t){
+          h+='<div class="temp"><div class="txt">'+t.n+'<small>'+(t.hi?'-18℃ 이하 유지':t.r[0]+'~'+t.r[1]+'℃ 유지')+'</small></div>'
+            +'<input type="number" step="0.1" inputmode="decimal" data-temp="'+t.k+'" placeholder="--"><span style="font-size:12px;color:#6f6257">℃</span>'
+            +'<span class="tag" id="tag_'+t.k+'">미입력</span><span class="mark" id="mk_'+t.k+'">－</span></div>';
+        });
+      } else {
+        sec.items.forEach(function(it,i){
+          if(typeof it==='string') it=[it,''];
+          var k='c'+si+'_'+i;
+          h+='<div class="it"><div class="txt">'+it[0]+(it[1]?'<small>'+it[1]+'</small>':'')+'</div>'
+            +'<div class="pick"><button data-k="'+k+'" data-v="ok" aria-pressed="false">양호</button>'
+            +'<button data-k="'+k+'" data-v="bad" aria-pressed="false">이상</button></div>'
+            +'<span class="mark" id="mk_'+k+'">－</span></div>';
+        });
+      }
+      if(sec.feat==='cost'){
+        h+='<div class="temp" style="margin-top:2px"><div class="txt">당일 식재료비율<small>목표 <input type="number" id="tgt" value="35" style="width:46px;display:inline-block;padding:2px 4px;font-size:12px;font-weight:700"> % 이하</small></div>'
+          +'<input type="number" step="0.1" inputmode="decimal" id="ratio" placeholder="--"><span style="font-size:12px;color:#6f6257">%</span>'
+          +'<span class="tag" id="tag_ratio">미입력</span><span class="mark" id="mk_ratio">－</span></div>'
+          +'<div class="hint noprint">식재료비율 = 당일 식재료 사용액 ÷ 급식 매출(또는 식수×단가) × 100. 급식은 30~38%, 외식 매장은 30~35%를 목표로 잡습니다.</div>';
+      }
+      h+='</div>';
+    });
+    $('sections').innerHTML=h;
+  }
+
+  function judgeTemp(v,r,hi){
+    if(v===''||v===null||isNaN(v)) return ['미입력',''];
+    if(hi) return v<=r[1]?['적정','ok']:[(v<=r[1]+5?['주의','warn']:['이상','bad'])];
+    if(v<r[0]) return v<r[0]-2?['이상','bad']:['주의','warn'];
+    if(v>r[1]) return v>r[1]+2?['이상','bad']:['주의','warn'];
+    return ['적정','ok'];
+  }
+
+  function summary(){
+    var total=0,done=0,bad=0,left=0;
+    function add(kind){
+      total++;
+      if(kind==='ok'){done++;}
+      else if(kind==='bad'){done++;bad++;}
+      else {left++;}
+    }
+    DATA.forEach(function(sec,si){
+      if(sec.feat==='temp'){
+        sec.items.forEach(function(t){
+          var el=document.querySelector('[data-temp="'+t.k+'"]');
+          var v=el?parseFloat(el.value):NaN;
+          var j=judgeTemp(isNaN(v)?'':v,t.r,t.hi);
+          add(j[1]==='ok'?'ok':(j[1]?'bad':'left'));
+        });
+      } else {
+        sec.items.forEach(function(it,i){
+          var s=state.check['c'+si+'_'+i];
+          add(s==='ok'?'ok':(s==='bad'?'bad':'left'));
+        });
+      }
+    });
+    var r=parseFloat($('ratio').value), tgt=parseFloat($('tgt').value)||35;
+    add(isNaN(r)?'left':(r<=tgt?'ok':'bad'));
+    $('s1').textContent=done+'/'+total;
+    $('s2').textContent=bad;
+    var v=$('s3');
+    if(bad>0){v.textContent='개선 필요';v.style.color='#c0392b';}
+    else if(left>0){v.textContent='점검 중';v.style.color='#8b7d6f';}
+    else {v.textContent='적합';v.style.color='#1f7a4d';}
+  }
+
+  function paint(){
+    DATA.forEach(function(sec,si){
+      if(sec.feat==='temp'){
+        sec.items.forEach(function(t){
+          var el=document.querySelector('[data-temp="'+t.k+'"]');
+          var v=parseFloat(el.value); var j=judgeTemp(isNaN(v)?'':v,t.r,t.hi);
+          var tag=$('tag_'+t.k); tag.textContent=j[0]; tag.className='tag '+(j[1]||'');
+          $('mk_'+t.k).textContent=isNaN(v)?'－':(j[1]==='bad'?'×':(j[1]==='ok'?'○':'△'));
+        });
+      }
+    });
+    [].forEach.call(document.querySelectorAll('.it .pick button'),function(b){
+      b.setAttribute('aria-pressed', state.check[b.dataset.k]===b.dataset.v?'true':'false');
+    });
+    DATA.forEach(function(sec,si){
+      if(sec.feat) return;
+      sec.items.forEach(function(it,i){
+        var k='c'+si+'_'+i,s=state.check[k];
+        $('mk_'+k).textContent=s==='ok'?'○':(s==='bad'?'×':'－');
+      });
+    });
+    var r=parseFloat($('ratio').value), tgt=parseFloat($('tgt').value)||35;
+    var tag=$('tag_ratio');
+    if(isNaN(r)){tag.textContent='미입력';tag.className='tag';$('mk_ratio').textContent='－';}
+    else if(r<=tgt){tag.textContent='목표 이내';tag.className='tag ok';$('mk_ratio').textContent='○';}
+    else if(r<=tgt+3){tag.textContent='주의';tag.className='tag warn';$('mk_ratio').textContent='△';}
+    else {tag.textContent='초과';tag.className='tag bad';$('mk_ratio').textContent='×';}
+    summary();
+  }
+
+  function collect(){
+    var o={d:$('d').value,who:$('who').value,place:$('place').value,cnt:$('cnt').value,
+      check:state.check,temp:{},ratio:$('ratio').value,tgt:$('tgt').value,memo:$('memo').value,saved:Date.now()};
+    DATA.forEach(function(sec){
+      if(sec.feat==='temp') sec.items.forEach(function(t){
+        var el=document.querySelector('[data-temp="'+t.k+'"]'); if(el) o.temp[t.k]=el.value;
+      });
+    });
+    return o;
+  }
+  function apply(o){
+    if(!o) return;
+    $('d').value=o.d||$('d').value;$('who').value=o.who||'';$('place').value=o.place||'';
+    $('cnt').value=o.cnt||'';$('memo').value=o.memo||'';$('ratio').value=o.ratio||'';
+    if(o.tgt) $('tgt').value=o.tgt;
+    state.check=o.check||{};
+    DATA.forEach(function(sec){
+      if(sec.feat==='temp') sec.items.forEach(function(t){
+        var el=document.querySelector('[data-temp="'+t.k+'"]'); if(el) el.value=(o.temp&&o.temp[t.k])||'';
+      });
+    });
+    paint();
+  }
+  function save(silent){
+    try{ localStorage.setItem(KEYS($('d').value),JSON.stringify(collect())); localStorage.setItem('gc_hygiene_last',$('d').value);
+      if(!silent) $('status').textContent='저장됨 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+    }catch(e){ $('status').textContent='이 브라우저에서는 저장이 막혀 있습니다'; }
+  }
+  function loadFor(date){
+    try{ var s=localStorage.getItem(KEYS(date)); if(s){ apply(JSON.parse(s)); $('status').textContent='불러왔습니다 ('+date+')'; return true; } }catch(e){}
+    return false;
+  }
+
+  // init
+  render();
+  if(!$('d').value) $('d').value=today();
+  var lp=new URLSearchParams(location.search).get('d');
+  loadFor(lp||$('d').value)||paint();
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.it .pick button');
+    if(b){
+      var k=b.dataset.k, v=b.dataset.v;
+      state.check[k]= state.check[k]===v?undefined:v;
+      paint(); save(true);
+    }
+  });
+  document.addEventListener('input',function(e){
+    if(e.target.matches('[data-temp]')||e.target.id==='ratio'||e.target.id==='tgt'){paint();save(true);}
+    else if(e.target.id==='memo'||e.target.id==='who'||e.target.id==='place'||e.target.id==='cnt'){save(true);}
+  });
+  $('d').addEventListener('change',function(){
+    state.check={};state.temp={};$('ratio').value='';$('memo').value='';
+    [].forEach.call(document.querySelectorAll('[data-temp]'),function(el){el.value=''});
+    loadFor($('d').value)||paint();
+  });
+  $('allok').addEventListener('click',function(){
+    DATA.forEach(function(sec,si){
+      if(sec.feat==='temp'){
+        sec.items.forEach(function(t){
+          var el=document.querySelector('[data-temp="'+t.k+'"]');
+          if(el.value===''||isNaN(parseFloat(el.value))) el.value = t.hi? -20 : (t.r[0]+t.r[1])/2;
+        });
+      } else {
+        sec.items.forEach(function(it,i){ state.check['c'+si+'_'+i]='ok'; });
+      }
+    });
+    if(!$('ratio').value) $('ratio').value=($('tgt').value||35);
+    paint(); save(true);
+    $('status').textContent='이상없음으로 채웠습니다 — 실제 온도·수치는 꼭 확인하세요';
+  });
+  $('reset').addEventListener('click',function(){
+    if(!confirm('이 날짜의 입력을 모두 지우고 새로 작성할까요? 기기에 저장된 기록도 지워집니다.')) return;
+    try{localStorage.removeItem(KEYS($('d').value))}catch(e){}
+    state.check={};
+    [].forEach.call(document.querySelectorAll('[data-temp]'),function(el){el.value=''});
+    $('ratio').value='';$('memo').value='';$('who').value='';$('cnt').value='';
+    paint(); $('status').textContent='새로 작성 중';
+  });
+  $('psave').addEventListener('click',function(){save(false)});
+  $('load').addEventListener('click',function(){
+    if(!loadFor($('d').value)) $('status').textContent='이 날짜에 저장된 기록이 없습니다';
+  });
+  $('print').addEventListener('click',function(){save(true);window.print()});
+  window.addEventListener('beforeprint',function(){paint()});
+})();
+</script>
+</body>
+</html>
