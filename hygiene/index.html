@@ -272,7 +272,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       b.setAttribute('aria-pressed', state.check[b.dataset.k]===b.dataset.v?'true':'false');
     });
     DATA.forEach(function(sec,si){
-      if(sec.feat) return;
+      if(sec.feat==='temp') return;
       sec.items.forEach(function(it,i){
         var k='c'+si+'_'+i,s=state.check[k];
         $('mk_'+k).textContent=s==='ok'?'○':(s==='bad'?'×':'－');
