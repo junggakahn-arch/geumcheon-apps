@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="금천(金泉), 붉은 봉서 — 세조 시대를 배경으로 한 30화 창작 역사소설 · 1~3화 무료 미리보기">
+<meta name="author" content="금천金泉">
+<title>금천(金泉), 붉은 봉서 — 1~3화 무료 미리보기</title>
+<meta name="theme-color" content="#f2eadb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2eadb;--ink:#25221e;--muted:#746b60;--red:#8c2825;--line:#d7cbb9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif KR","Batang",Georgia,serif;line-height:1.95}
+header{padding:2rem 1.2rem 1.4rem;text-align:center;background:linear-gradient(180deg,#e7dbc7,var(--paper));border-bottom:1px solid var(--line)}
+header img{width:min(100%,920px);height:auto;border-radius:4px;box-shadow:0 12px 30px #39271922}
+h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.2;margin:.8rem 0 .35rem;letter-spacing:.06em}
+.subtitle{color:var(--muted);margin:.25rem 0 1.2rem}
+.byline{color:var(--muted);margin:.2rem 0 .8rem;font-size:1.05rem}
+.player{display:flex;justify-content:center;margin:1rem auto;max-width:560px}
+a{color:var(--red)}
+a:hover{text-decoration-thickness:2px}
+.notice{max-width:850px;margin:1rem auto 0;padding:.7rem 1rem;border-left:3px solid var(--red);text-align:left;font-size:.92rem;color:#51483e}
+nav{max-width:1000px;margin:1.5rem auto;padding:1rem 1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.35rem .8rem;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;padding:.15rem 0;font-size:.95rem}
+main{max-width:820px;margin:0 auto;padding:0 1.2rem 5rem}
+article{padding:2rem 0 3rem;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+article h2{font-size:clamp(1.55rem,4vw,2.15rem);color:var(--red);line-height:1.4;margin:0 0 1.2rem}
+article p{margin:.9rem 0;text-indent:1em;font-size:1.06rem;word-break:keep-all}
+figure{margin:1.2rem 0 1.8rem}
+figure img{display:block;width:100%;height:auto;border-radius:3px}
+figcaption{text-align:center;color:var(--muted);font-size:.88rem;margin-top:.45rem}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+@media(max-width:600px){body{line-height:1.85}main{padding:0 1rem 3rem}article p{font-size:1rem}nav{grid-template-columns:repeat(2,minmax(0,1fr));font-size:.9rem}}
+
+/* ── 읽기 도구 ── */
+
+/* ── 읽기 도구 (추가: 원문·구조는 그대로) ── */
+html{scroll-behavior:smooth}
+:root{--fs:1;--bar-bg:#fbf6ece8;--bar-line:#d7cbb9}
+body{padding-bottom:86px}
+#read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:90;pointer-events:none;background:#0000000a}
+#read-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8c2825,#c4623f)}
+article p{font-size:calc(1.06rem * var(--fs))}
+.toolbar{position:fixed;z-index:80;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(96vw,620px);padding:7px 9px;border:1px solid var(--bar-line);border-radius:20px;background:var(--bar-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 28px #39271926;font-size:.82rem}
+.toolbar .grp{display:flex;align-items:center;gap:2px;padding:2px;border-radius:12px;background:#0000000a}
+.toolbar button{font:inherit;font-family:inherit;color:var(--ink);background:transparent;border:0;border-radius:9px;padding:5px 9px;cursor:pointer;line-height:1.2;white-space:nowrap}
+.toolbar button:hover{background:#00000012}
+.toolbar button[aria-pressed="true"]{background:var(--red);color:#fdf8ee;font-weight:600}
+.toolbar button.act{background:var(--paper);border:1px solid var(--line);padding:5px 11px}
+.toolbar button.act:hover{background:#0000000d}
+.toolbar button.act.is-hot{border-color:var(--red);color:var(--red);font-weight:600}
+.toolbar button:focus-visible,.chapter-nav a:focus-visible,.chapter-nav button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chapter-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:2.4rem 0 0;padding-top:1.2rem;border-top:1px dashed var(--line);font-size:.92rem}
+.chapter-nav a,.chapter-nav button,.chapter-nav .off{flex:1 1 0;min-width:0;text-decoration:none;text-align:center;padding:.55rem .5rem;border:1px solid var(--line);border-radius:10px;background:#ffffff40;color:var(--ink);font:inherit;font-family:inherit;cursor:pointer;line-height:1.35}
+.chapter-nav a:hover,.chapter-nav button:hover{border-color:var(--red);color:var(--red)}
+.chapter-nav .toc{flex:0 0 auto;min-width:88px;font-weight:600;align-self:center}
+.chapter-nav .next{text-align:right}
+.chapter-nav .off{opacity:.4;border-style:dashed;pointer-events:none}
+.chapter-nav .k{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px;letter-spacing:.06em}
+#toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;max-width:min(92vw,430px);display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#2a2419f2;color:#f3ead9;font-size:.85rem;line-height:1.45;box-shadow:0 10px 26px #00000038}
+#toast.on{display:flex}
+#toast button{font:inherit;font-family:inherit;background:#f3ead9;color:#2a2419;border:0;border-radius:8px;padding:5px 10px;cursor:pointer;white-space:nowrap;font-weight:600}
+#toast button.x{background:transparent;color:#c9bda9;padding:0 2px;font-size:1.05rem;font-weight:400}
+/* 야간 먹색 테마 */
+html[data-theme="night"]{--paper:#14120e;--ink:#e9e0cd;--muted:#a2977f;--red:#d4876c;--line:#34302a;--bar-bg:#221e18ee;--bar-line:#3b352c;color-scheme:dark}
+html[data-theme="night"] body{background:#14120e}
+html[data-theme="night"] header{background:linear-gradient(180deg,#1e1a14,#14120e)}
+html[data-theme="night"] header img{filter:brightness(.8) saturate(.9)}
+html[data-theme="night"] .notice{color:#c3b8a2;border-left-color:#b0573f}
+html[data-theme="night"] figure img{filter:brightness(.84) contrast(1.03)}
+html[data-theme="night"] .toolbar .grp{background:#ffffff0d}
+html[data-theme="night"] .toolbar button.act{background:#2a251d;border-color:#3b352c}
+html[data-theme="night"] .chapter-nav a,html[data-theme="night"] .chapter-nav button,html[data-theme="night"] .chapter-nav .off{background:#ffffff0a}
+html[data-theme="night"] #read-progress{background:#ffffff0f}
+@media(max-width:600px){
+ body{padding-bottom:104px}
+ article p{font-size:calc(1rem * var(--fs))}
+ .toolbar{gap:4px;padding:6px 7px;border-radius:16px;font-size:.78rem;max-width:calc(100vw - 16px)}
+ .toolbar button{padding:5px 7px}
+ .chapter-nav{font-size:.86rem;gap:6px}
+ .chapter-nav a,.chapter-nav button,.chapter-nav .off{padding:.6rem .4rem}
+ #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media print{.toolbar,#toast,#read-progress,#read-jump{display:none!important}body{padding-bottom:0}html[data-theme="night"]{--paper:#fff;--ink:#000}}
+
+
+/* ── 미리보기 전용 ── */
+.preview-note{max-width:850px;margin:.6rem auto 0;padding:.7rem 1rem;border-left:3px solid var(--red);background:#8c282510;font-size:.92rem;color:#51483e;text-align:left}
+html[data-theme="night"] .preview-note{color:#c3b8a2;background:#d4876c14}
+nav .lock{display:flex;align-items:baseline;gap:.35rem;color:var(--muted);font-size:.95rem;padding:.15rem 0;opacity:.72}
+nav .lock em{font-style:normal;font-size:.72rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:5px;padding:0 4px;color:var(--muted)}
+nav .toc-head{grid-column:1/-1;font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin:.2rem 0 .35rem}
+.locked{max-width:820px;margin:0 auto;padding:2.6rem 1.2rem 1rem;text-align:center}
+.locked .card{border:1px solid var(--line); border-radius:16px;padding:2rem 1.3rem;background:linear-gradient(180deg,#ffffff55,#ffffff1a)}
+html[data-theme="night"] .locked .card{background:linear-gradient(180deg,#ffffff08,#ffffff02)}
+.locked .mark{font-size:1.9rem;line-height:1;margin-bottom:.7rem}
+.locked h2{font-size:1.35rem;color:var(--red);margin:0 0 .9rem;line-height:1.5}
+.locked p{color:var(--ink);font-size:.98rem;line-height:1.85;margin:.55rem 0}
+.locked .small{color:var(--muted);font-size:.86rem}
+.locked .cta{display:inline-block;margin-top:1.1rem;padding:.6rem 1.1rem;border:1px solid var(--red);border-radius:999px;color:var(--red);text-decoration:none;font-size:.92rem}
+.locked .cta:hover{background:var(--red);color:#fdf8ee}
+
+</style>
+</head>
+<body>
+<div id="read-progress" aria-hidden="true"><i></i></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="toolbar" role="toolbar" aria-label="독서 도구">
+<div class="grp" role="group" aria-label="글자 크기"><button type="button" data-font="small" aria-pressed="false">작게</button><button type="button" data-font="normal" aria-pressed="true">보통</button><button type="button" data-font="large" aria-pressed="false">크게</button></div>
+<div class="grp" role="group" aria-label="테마"><button type="button" data-theme-btn="paper" aria-pressed="true">한지</button><button type="button" data-theme-btn="night" aria-pressed="false">야간</button></div>
+<button type="button" class="act" data-act="toc">목차로</button>
+<button type="button" class="act" data-act="resume">이어 읽기</button>
+</div>
+<header>
+<img src="assets/01_cover.png" alt="붉은 봉서를 든 서리 금천의 표지 삽화">
+<h1>금천(金泉), 붉은 봉서</h1>
+<p class="subtitle">1453–1468 · 지워진 이름을 기록한 사람들 · 총 30화</p>
+<p class="byline">필명: 금천金泉</p>
+<div class="player"><audio controls preload="metadata" src="assets/geumcheon_theme.mp3"><a href="assets/geumcheon_theme.mp3">독서 배경 음원 내려받기</a></audio></div>
+<p class="notice">창작 고지: 금천과 주변 인물, 그들의 만남·대화·비밀 기록은 허구입니다. 계유정난과 단종·세조를 둘러싼 역사적 사건의 큰 흐름과 결과는 바꾸지 않았습니다.</p>
+
+<p class="preview-note"><strong>무료 미리보기</strong> · 1화~3화는 무료로 공개합니다. 4화부터는 <strong>유료 연재·출간</strong>을 준비하고 있습니다.</p>
+</header>
+<nav aria-label="회차 목차">
+<div class="toc-head">무료 공개 · 1~3화</div>
+<a href="#episode-01">01화 · 붉은 봉서</a>
+<a href="#episode-02">02화 · 문이 닫힌 궁</a>
+<a href="#episode-03">03화 · 먹으로 지운 이름</a>
+<div class="toc-head" style="margin-top:.9rem">유료 연재·출간 준비 중 · 4~30화</div>
+<span class="lock">🔒 04화 · 돌아오지 않은 서리</span>
+<span class="lock">🔒 05화 · 샘 아래의 상자</span>
+<span class="lock">🔒 06화 · 새 임금의 그림자</span>
+<span class="lock">🔒 07화 · 어린 임금의 손</span>
+<span class="lock">🔒 08화 · 한 글자의 법</span>
+<span class="lock">🔒 09화 · 산사의 빈 방</span>
+<span class="lock">🔒 10화 · 봉하지 못한 상소</span>
+<span class="lock">🔒 11화 · 복위의 소문</span>
+<span class="lock">🔒 12화 · 비단 속의 지도</span>
+<span class="lock">🔒 13화 · 궁궐의 새벽</span>
+<span class="lock">🔒 14화 · 이름을 부르는 심문</span>
+<span class="lock">🔒 15화 · 여섯 개의 빈자리</span>
+<span class="lock">🔒 16화 · 영월로 가는 길</span>
+<span class="lock">🔒 17화 · 강물의 증인</span>
+<span class="lock">🔒 18화 · 산이 품은 말</span>
+<span class="lock">🔒 19화 · 마지막 종소리</span>
+<span class="lock">🔒 20화 · 빈 왕좌의 기록</span>
+<span class="lock">🔒 21화 · 살아남은 자의 죄</span>
+<span class="lock">🔒 22화 · 가짜 교지</span>
+<span class="lock">🔒 23화 · 소년의 증언</span>
+<span class="lock">🔒 24화 · 불태운 장부</span>
+<span class="lock">🔒 25화 · 두 번째 봉서</span>
+<span class="lock">🔒 26화 · 북쪽의 소문</span>
+<span class="lock">🔒 27화 · 두 개의 명령</span>
+<span class="lock">🔒 28화 · 샘물을 나누다</span>
+<span class="lock">🔒 29화 · 종이의 불길</span>
+<span class="lock">🔒 30화 · 이름은 남는다</span>
+</nav>
+<main>
+<article id="episode-01"><h2>1화. 붉은 봉서</h2><p>아버지가 봉서를 건넨 것은 밤의 종이 세 번째 울리기 전이었다.</p>
+<p>바깥 골목에는 말발굽 소리가 번졌다가 끊겼다. 멀리서 문짝이 부서지는 소리가 났다. 어머니는 부엌의 화로를 발로 밀어 재를 덮고 있었다. 연화는 바느질감을 움켜쥔 채 문지방에 서 있었다. 금천은 등잔불 아래서 아버지의 손을 보았다. 늘 먹을 갈고 종이를 눌러 글씨를 쓰던 손가락이었다. 그 손톱 밑에 검은 먹이 깊이 들었고, 엄지에는 붉은 인주가 묻어 있었다.</p>
+<p>“이걸 숨겨라.”</p>
+<p>김유겸이 봉서를 내밀었다. 봉한 종이는 손바닥보다 조금 컸다. 붉은 밀랍 위에 관청의 인장이 눌려 있었지만, 봉서의 모서리는 이미 뜯겼다. 그 틈으로 안쪽 종이의 누런 빛이 보였다.</p>
+<p>금천은 받지 않았다.</p>
+<p>“아버지께서 가져오신 겁니까?”</p>
+<p>“오늘 밤부터는 누구도 가져오지 않은 문서다.”</p>
+<p>“그런데 왜 제게—”</p>
+<p>“네가 글씨를 읽을 줄 아니까.”</p>
+<p>아버지는 낮은 목소리로 말했다. 문밖에서 개가 짖고, 곧 비명 같은 울음으로 끊겼다. 어머니가 화로를 덮던 손을 멈췄다. 연화는 숨을 삼켰다.</p>
+<p>금천은 봉서를 받아 들었다. 종이는 차가웠다. 붉은 인주 아래 묻은 먹 냄새가 코끝에 닿았다. 그는 봉인을 더 뜯지 않고 이미 벌어진 틈으로 안을 살폈다. 이름 몇 자가 보였다. 김종서. 황보인. 뒤에 이어지는 관직과 집안 이름들은 일부만 남아 있었다. 누군가 급히 긋고 지운 자국이 글자 위에 겹쳐 있었다.</p>
+<p>“이 명부는 누가 만들었습니까?”</p>
+<p>아버지는 대답하지 않았다. 그는 젖은 수건을 집어 들고 손을 닦았다. 손등의 핏자국은 물에 번졌지만 지워지지 않았다.</p>
+<p>“명부는 사람을 찾아내려고 있는 게 아니다. 찾은 뒤에 왜 잡았는지 설명하려고 만드는 것이다.”</p>
+<p>금천은 아버지의 얼굴을 올려다보았다. 등잔불이 그 얼굴의 한쪽만 비추었다. 며칠 전까지 아버지는 관청의 초고를 베끼며 글자 하나도 함부로 고쳐서는 안 된다고 말했다. 관청의 기록을 다루던 서리였다. 누가 시킨 문구라도 사실과 다르면 옮길 수 없다고 버텼다는 이야기를 들은 적이 있었다. 그 일 뒤로 그는 관청에서 자취를 감추었다. 집 안에서는 아무도 그 까닭을 입에 올리지 않았다.</p>
+<p>“이게 그 일과 관계 있습니까?”</p>
+<p>김유겸은 이번에도 대답하지 않았다. 대신 아들의 붓통을 열어 붓 두 자루를 꺼냈다. 한 자루는 끝이 닳았고, 다른 한 자루는 새것이었다. 그는 새 붓의 대나무 대를 손톱으로 눌렀다. 뚜껑처럼 얇게 갈라진 곳에서 작은 종잇조각 하나가 나왔다.</p>
+<p>“명부에는 이름이 더 있었다. 그중 몇은 지워졌다. 지운 먹이 새것인지, 처음부터 그 이름이 없었는지 알 수 없게 하려는 짓이다.”</p>
+<p>“그러면 기록을 남겨야 합니다.”</p>
+<p>“무엇을 기록하겠느냐?”</p>
+<p>아버지의 질문에 금천은 입술을 다물었다. 누가 명령했는지, 누가 문을 열었는지, 누구의 손이 칼을 들었는지. 보지 않은 일을 적을 수는 없었다. 다만 지워진 글자와 남은 자국은 베껴 둘 수 있었다.</p>
+<p>김유겸은 찢어진 종이를 아들에게 주었다. 좁은 폭에 이름 세 개와 관직 하나가 적혀 있었다. 맨 아래에는 금천이 알아보지 못하는 짧은 글씨가 있었다. “서문 안에서부터.”</p>
+<p>“이건 완성된 명부가 아니다.” 아버지가 말했다. “네가 읽지 못하는 이름을 상상해서 채우지 마라. 보이는 것만 보이는 대로 남겨라.”</p>
+<p>“아버지는 어디로 가십니까?”</p>
+<p>“잠시 나가야 한다.”</p>
+<p>“이 밤에요?”</p>
+<p>“문을 두드리는 소리가 들리기 전에.”</p>
+<p>문을 두드리는 소리는 그 말이 끝나기 전에 들렸다. 세 번, 간격이 일정했다. 관청의 문지기들이 손님을 부를 때 쓰는 예법이었다. 어머니는 바로 연화를 끌어안았다. 금천은 봉서를 소매 안에 밀어 넣었다.</p>
+<p>김유겸이 등잔을 손으로 덮었다. 방 안이 캄캄해졌다.</p>
+<p>“김유겸의 집인가!”</p>
+<p>문밖에서 사내가 외쳤다. 이어서 발뒤꿈치가 문을 걷어찼다. 첫 번째에는 버텼다. 두 번째에 문설주가 울었다.</p>
+<p>아버지는 안방 뒤쪽의 좁은 문을 열었다. 그 문은 장독대와 담장 사이로 이어졌다. 어머니가 그를 붙잡으려 했다.</p>
+<p>“혼자 가면 더 의심받아요.”</p>
+<p>“같이 있으면 너희까지 데려간다.”</p>
+<p>“그럼 어디로 가는데요?” 금천이 물었다.</p>
+<p>아버지는 아들의 어깨를 움켜쥐었다. 손아귀가 세고 따뜻했다. “살아 있어라. 종이는 네 목숨보다 가볍다고 믿지 마라.”</p>
+<p>그는 덧붙이지 않았다. 그 말이 당부인지 명령인지 금천은 알지 못했다. 아버지는 어둠 속으로 몸을 밀어 넣었다. 문이 닫히기 직전, 금천은 그가 뒤돌아보는 것을 보았다. 입술이 움직였지만 아무 소리도 들리지 않았다.</p>
+<p>문이 부서졌다.</p>
+<p>군사들이 들이닥쳤다. 갑옷의 쇠고리가 서로 부딪쳤다. 횃불의 기름 냄새가 방 안에 퍼졌다. 앞선 사내가 칼집으로 상을 밀어 엎었다. 등잔은 깨졌고, 남은 기름에 불이 붙었다. 붉은 빛이 벽을 핥았다.</p>
+<p>“김유겸은 어디 있느냐?”</p>
+<p>어머니는 아이들을 등 뒤로 밀었다. “집에 없습니다.”</p>
+<p>“어디 갔느냐?”</p>
+<p>“모릅니다.”</p>
+<p>군사는 그녀의 대답을 듣고도 다시 물었다. 그때마다 어머니는 같은 말을 했다. 사내는 장롱 문을 열고 이불을 바닥에 던졌다. 다른 자는 부엌의 솥뚜껑을 들어 올렸다. 금천의 방으로 들어온 군사는 책상 위의 종이를 훑었다. 붓통을 집어 들고 뒤집었다. 새 붓 하나가 바닥에 굴렀다.</p>
+<p>금천의 소매 안에서 종이 끝이 손목을 찔렀다. 그는 팔을 굽혀 감췄다. 봉서의 붉은 봉인이 옷감에 닿았다. 밀랍이 부서지는 소리가 날 것 같아 숨도 쉬지 못했다.</p>
+<p>“이쪽은 뭡니까?” 군사가 물었다.</p>
+<p>어머니는 아이들을 돌아보지 않았다. “아들이 쓰는 글씨 연습 종이입니다.”</p>
+<p>군사는 한 장을 집었다. 거기에는 빈칸이 많았다. 금천은 일부러 낱말의 반쪽만 써 두고 먹물을 번지게 했다. 군사는 종이를 흔들어 보더니 불길에 던졌다. 검은 글씨가 말려 올라가며 사라졌다.</p>
+<p>연화가 오빠의 손을 잡았다. 그녀의 손가락은 차가웠지만 악력은 단단했다. 금천은 동생의 손을 빼내고 싶었으나 그러지 않았다. 군사는 방 안을 더 뒤졌고, 아버지가 쓰던 서책 몇 권을 가져갔다. 그의 이름이 찍힌 목간도 수색 자루에 들어갔다.</p>
+<p>마지막으로 사내는 아버지의 의자 밑을 들여다보았다. 거기에는 아무것도 없었다. 봉서는 금천의 몸에 붙어 있었다. 사내가 나간 뒤에도 문 앞에는 군사 둘이 남았다. 발소리가 골목 쪽으로 멀어지자 어머니는 불타는 상을 발로 밟아 껐다.</p>
+<p>“아버지는?” 연화가 물었다.</p>
+<p>어머니는 대답 대신 딸의 뺨을 감쌌다. 얼굴은 젖어 있었지만 눈물인지 그을음인지 알 수 없었다.</p>
+<p>날이 밝을 때까지 셋은 잠들지 못했다. 군사들은 집 안을 두 번 더 뒤졌다. 아버지는 돌아오지 않았다. 어머니는 사라졌다는 말을 쓰지 않았다. “아직 오지 않았다”라고만 했다.</p>
+<p>아버지가 떠난 뒤 어머니는 문빗장을 다시 걸었다. 손가락이 떨려 두 번이나 빗장을 놓쳤다. 연화는 깨진 그릇 조각을 주우려 했지만 어머니가 손목을 잡았다. “맨손으로 만지지 마.” 어머니는 헝겊을 접어 파편을 쓸어 담았다. 그릇 안에 담겨 있던 보리쌀이 바닥에 흩어졌다. 금천은 그것을 주워 모으다가 멈췄다. 쌀알에 재가 묻었다. 씻으면 먹을 수 있겠지만, 지금 불을 피우면 연기가 날 터였다.</p>
+<p>“오늘은 아무것도 먹지 말자.” 어머니가 말했다.</p>
+<p>“아버지도 못 드셨을 텐데요.”</p>
+<p>“그분 몫을 남겨 두면 돌아왔을 때 먹일 수 있지.”</p>
+<p>어머니는 빈 그릇 하나를 식탁에 놓았다. 아무도 그 그릇을 치우지 않았다. 연화는 자꾸 문을 바라보다가 어머니의 무릎에 기대 앉았다. 금천은 아버지가 나간 뒷문으로 갔다. 빗물에 젖은 흙 위에 발자국이 어렴풋했다. 담장 너머까지 이어진 흔적은 골목에서 사라졌다. 누군가 일부러 쓸어낸 것인지, 밤새 내린 이슬에 지워진 것인지 알 수 없었다.</p>
+<p>그는 아버지의 발자국을 종이에 옮기려다가 붓을 놓았다. 발자국은 글자가 아니었다. 지금 베껴 두어도 내일이면 달라질 것이었다. 대신 담장 밖에서 들린 소리와 문을 두드린 횟수를 기억했다. 기억할 수 있는 일과 증명할 수 있는 일은 다르다는 것을, 그날 처음 알았다.</p>
+<p>어머니는 부서진 문짝을 살필 때에도 말이 없었다. 나무에 남은 칼자국을 손끝으로 따라가다가, 손가락에 박힌 가시를 빼냈다. 금천이 다가가려 하자 그녀는 고개를 저었다. “너는 네 손을 봐. 옷이 찢어지진 않았니?”<br>그는 소매를 펼쳤다. 봉서가 닿은 자리의 천이 붉게 물들어 있었다. 밀랍의 색이 배었는지, 불빛 아래서 본 핏자국이 옮은 것인지 알 수 없었다. 금천은 그곳을 문질렀다. 얼룩은 넓어졌고, 어머니가 그의 손을 잡았다.<br>“그만.”<br>“흔적이 남으면 들킬 겁니다.”<br>“지우려다 더 크게 만들었어.”<br>어머니는 소매를 뒤집어 안쪽으로 접었다. 얼룩이 감춰졌다. 없어진 것은 아니었다. 금천은 그 차이를 마음에 새겼다. 감춘 흔적은 나중에 펼쳐 볼 수 있지만, 지운 흔적은 무엇이었는지 알기 어렵다.<br>해가 뜨기 시작하자 골목에는 문을 고치는 소리가 났다. 이웃집의 부서진 빗장을 새 나무로 갈아 끼우는 소리였다. 누구도 밤에 무슨 일이 있었는지 묻지 않았다. 집집마다 문이 닫혀 있었고, 사람들은 서로의 얼굴보다 손에 든 연장을 보았다. 금천은 그 침묵이 두려워서 생긴 것인지, 살아남으려는 약속인지 알지 못했다.</p>
+<p>새벽의 바람이 꺼진 등잔 심지를 흔들었다. 금천은 소매에서 봉서를 꺼냈다. 붉은 밀랍은 옷감에 눌려 한쪽이 깨졌다. 그는 종잇조각에 적힌 세 이름을 바라보았다. 첫 글자의 먹이 조금 번져 있었다. 아버지의 글씨인지, 다른 이의 글씨인지 분간하기 어려웠다.</p>
+<p>살아남은 선택은 아직 이름을 적지 않는 일이었다. 금천은 종이를 접어 속옷 안쪽 솔기에 넣었다. 아버지가 돌아올 자리를 남기려면, 오늘은 문밖으로 나가지 않아야 했다.</p><nav class="chapter-nav" aria-label="1화 이동"><span class="off" aria-disabled="true"><span class="k">이전 화</span>첫 화입니다</span><button type="button" class="toc" data-act="toc">목차</button><a class="next" href="#episode-02"><span class="k">다음 화</span>2화. 문이 닫힌 궁</a></nav></article>
+<article id="episode-02"><h2>2화. 문이 닫힌 궁</h2><p>궁의 문은 사람보다 먼저 열리고, 사람보다 오래 닫혔다.</p>
+<p>금천은 해가 뜨기 전에 문밖에 도착했다. 허리춤에 붓과 벼루를 차고, 필사할 종이 꾸러미를 겨드랑이에 끼었다. 그 안에는 전날 밤부터 외워 둔 이름 세 개가 있었다. 종이에 옮겨 적지 않은 글씨였다. 봉서는 집에 두고 왔다. 어머니가 방바닥 밑에 숨긴 뒤, 그 위치를 아무에게도 말하지 않았다.</p>
+<p>궁문 앞에는 일꾼과 관리가 뒤섞여 있었다. 겨울 기운이 남은 아침 공기는 쇠처럼 차가웠다. 문을 지키는 군관은 사람마다 이름과 용무를 묻고 허리춤을 살폈다. 금천의 차례가 오자 젊은 군관이 붓통을 받아 들었다.</p>
+<p>“무슨 일을 하러 왔나?”</p>
+<p>“필사청에서 부른 서리입니다. 상소 초고를 옮기라는 명을 받았습니다.”</p>
+<p>군관은 명패의 글씨와 금천의 얼굴을 번갈아 보았다. “이현이다. 궁 안에서는 부르는 대로 움직이고, 보는 것을 묻지 마라.”</p>
+<p>“보지 않아도 글씨는 보입니다.”</p>
+<p>이현의 눈이 가늘어졌다. 금천은 제 말이 너무 빨랐음을 깨닫고 고개를 숙였다. 잠깐의 침묵 뒤 군관은 명패를 돌려주었다.</p>
+<p>“그럼 글씨만 보고 살아남도록 해.”</p>
+<p>문짝이 열렸다. 안쪽의 공기는 바깥보다 고요했다. 사람들의 발걸음은 돌바닥 위에서 소리를 낮췄다. 회랑의 기둥에는 밤새 밟힌 흙이 묻어 있었다. 그 흔적 위로 물을 뿌린 자국이 길게 이어졌다. 누군가 지우려 한 것은 흙뿐만이 아닐 터였다.</p>
+<p>필사청의 서리들은 문서 꾸러미를 나누었다. 금천에게 건네진 것은 관청의 보고를 정서하라는 종이였다. 원본은 누런 종이였고, 베끼는 종이는 희었다. 첫 장에는 날짜와 관직이, 다음 장에는 어젯밤의 군사 이동이 적혀 있었다. 문장마다 붉은 표시가 있었고, 몇 줄은 칼로 긁어낸 듯 가늘게 벗겨져 있었다.</p>
+<p>“이 줄은 왜 비었습니까?” 금천이 물었다.</p>
+<p>옆자리 늙은 서리는 손을 멈추지 않았다. “빈 것은 빈 대로 옮겨.”</p>
+<p>“지운 자국도 옮깁니까?”</p>
+<p>“그걸 종이에 어떻게 옮기나?”</p>
+<p>서리는 먹을 찍어 붓을 내렸다. “먹으로 덮으면 흔적도 사라진다. 그것이 문서의 법이지.”</p>
+<p>금천은 원본을 가까이 끌어왔다. 지워진 줄의 아래쪽에는 눌린 자국이 남아 있었다. 종이 섬유가 일정한 간격으로 움푹 들어갔다. 원래 문장이 있었고, 칼끝으로 긁어낸 뒤 새 먹으로 덮었다. 그 먹은 다른 줄보다 유난히 진했다. 한 글자 끝이 남아 있었다. “김”의 아래 획처럼 보였으나 확신할 수 없었다.</p>
+<p>그는 정서본의 빈칸을 그대로 비워 두었다. 원본의 가장자리에는 작은 구멍이 두 개 나 있었다. 벌레가 갉은 흔적이 아니었다. 송곳으로 찔렀다가 접은 자국이었다. 금천은 종이를 돌려 빛에 비추었다. 그 구멍의 위치는 지워진 문장의 양 끝과 맞았다.</p>
+<p>“초고와 정서본을 맞춰 봐라.” 늙은 서리가 말했다.</p>
+<p>금천은 두 종이를 겹쳤다. 종이의 결이 다르게 비쳤다. 원본에 눌린 글자 가운데 하나는 “문”으로 읽힐 수 있었다. 그는 소리 내어 읽지 않고 눈으로만 자형을 짚었다. 지워진 이름을 마음속으로 채우고 싶지 않았다. 그 이름이 무엇인지 모르는 채, 지워졌다는 사실만 기록할 수 있었다.</p>
+<p>낮 무렵 새 문서가 도착했다. 붉은 인주가 마르기도 전이었다. 필사청의 책임자가 서리들을 불러 모았다. “지난밤의 일은 반역을 막은 정당한 조처로 기록한다. 명을 거스르지 말고 그대로 옮겨라.”</p>
+<p>금천의 손끝이 굳었다. 문서에는 군사들이 먼저 궁문을 열었다고 적혀 있었다. 그 다음 줄에는 대신들이 먼저 무기를 들었다고 쓰였다. 관청의 보고 초고와 맞지 않았다. 두 문서는 같은 밤을 가리키면서도 서로 다른 순서로 사건을 늘어놓았다.</p>
+<p>“어느 쪽을 베끼면 됩니까?” 그가 물었다.</p>
+<p>책임자는 금천을 바라보았다. “네게 두 문서가 보였나?”</p>
+<p>“한쪽은 보고 초고이고, 한쪽은—”</p>
+<p>“네가 본 것은 오늘 옮길 문서뿐이다.”</p>
+<p>그 말에 서리들의 붓소리가 조금씩 작아졌다. 금천은 새 문서의 문장을 옮겼다. 다만 종이 가장자리 아래에 아주 작은 점 하나를 남겼다. 먹이 튄 자국처럼 보일 만큼 작았다. 그것은 날짜도 이름도 아니었다. 그날 그 문장이 처음부터 존재하지 않았다는 뜻도 아니었다. 그저 원본에 비어 있는 곳이 있다는 표식이었다.</p>
+<p>점 하나를 찍기 전, 금천은 붓을 몇 차례 들었다 놓았다. 지나치게 검으면 일부러 남긴 표식처럼 보이고, 옅으면 종이의 얼룩으로 묻힐 것이었다. 그는 붓끝을 벼루 가장자리에 한 번 대고 종이 귀퉁이에 닿게 했다. 먹이 번지는 동안 손을 떼지 않았다. 마른 뒤에는 글자도 흠도 아닌 흔적이 되었다.</p>
+<p>늙은 서리가 그 모습을 보았는지 알 수 없었다. 그는 자기 정서본의 줄을 맞추며 관청에서 쓰는 말투를 중얼거렸다. “이상 없음, 차질 없음, 명에 따름.” 같은 말이 종이마다 되풀이됐다. 어떤 줄에는 글씨가 너무 반듯해 오히려 사람이 쓴 것 같지 않았다. 금천은 그 말을 베끼면서도 한 글자를 틀리지 않으려 애썼다. 틀린 글자는 자신에게 돌아올 것이고, 거짓 문장은 명령한 사람에게 돌아가지 않을 터였다.</p>
+<p>잠시 뒤 책임자가 돌아와 문서 묶음을 살폈다. 그는 붉은 표식과 먹의 농담을 확인하고, 금천이 남긴 점 앞에서 손을 멈췄다. 서리들은 모두 고개를 숙였다. 책임자는 손톱으로 점을 긁었다. 먹은 이미 말라 종이의 결에 붙어 있었다.</p>
+<p>“먼지인가?”</p>
+<p>“붓끝이 닿은 듯합니다.” 금천이 답했다.</p>
+<p>책임자는 종이를 비스듬히 들고 빛을 보았다. “다음에는 더 조심해.”</p>
+<p>그는 점을 지우지 않고 문서를 덮었다. 금천은 그 짧은 순간, 지우지 않는 일도 명령이 있어야 허락되는 곳임을 깨달았다. 자신이 남긴 표식이 살아남았다는 안도보다, 누구든 손톱 하나로 그 표식을 없앨 수 있다는 사실이 더 선명했다.</p>
+<p>잠시 후 필사청의 막내 서리가 물을 가지러 나가자, 금천은 원본을 한 번 더 펼쳤다. 종이를 찢거나 베껴 가져갈 수는 없었다. 그는 두 손으로 문서를 누르고, 눌린 획이 어디서 시작해 어디서 끊겼는지 눈으로 따라갔다. 지워진 줄은 네 칸 반 길이였다. 그 앞줄의 문장과 이어 붙이면 말이 되지 않았고, 뒷줄과 이어도 문법이 어긋났다. 누군가 한 줄을 없앤 뒤 문장을 고쳐 쓰지 않은 까닭은 급했기 때문일까, 아니면 그 빈틈이 있어야 했기 때문일까.</p>
+<p>그는 작은 종이 한 장에 글자 대신 눈금만 그렸다. 첫 번째 눈금은 문서의 왼쪽 가장자리와 지워진 줄 사이의 거리였다. 두 번째는 구멍의 위치였다. 세 번째는 먹의 농도 차이를 나타내는 짧은 선이었다. 설명은 넣지 않았다. 종이를 본 사람이 같은 원본을 확인한다면 그 차이를 찾을 수 있을 터였다. 다른 원본을 보고 있다면, 이 눈금들은 아무 쓸모도 없을 것이었다.</p>
+<p>늙은 서리가 돌아와 물그릇을 책상에 놓았다. 그가 금천의 눈금 종이를 보았다. “글씨를 쓰지 않는 필사자도 있나?”</p>
+<p>“글씨가 아직 없을 때도 있습니다.”</p>
+<p>“그럼 네가 옮기는 건 뭐지?”</p>
+<p>“종이가 남긴 자리입니다.”</p>
+<p>늙은 서리는 한참 그를 바라보다 물그릇을 가져갔다. “자리만 남겨도 누군가는 사람을 찾아내.”</p>
+<p>“그래서 이름은 옮기지 않았습니다.”</p>
+<p>“그게 옳았는지는 오래 살아 봐야 알겠지.” 그는 더 묻지 않았다.</p>
+<p>그날 금천은 궁문을 나서기 전에 필사청의 문서를 세 번 세었다. 원본과 정서본, 제출용 묶음이 맞는지 확인했다. 한 장이 빠지면 그의 실수로 기록될 것이었다. 모두 맞았다. 다만 한 문서의 빈 줄은 누구의 실수도 아니었다. 그 빈자리까지 세어야 한다고 그는 생각했다.</p>
+<p>정오가 지나 이현이 필사청으로 들어왔다. 군관은 문서 자루를 확인하러 온 듯했다. 그는 사람들의 손과 얼굴을 빠르게 훑었다. 금천의 앞에 멈춰 섰다.</p>
+<p>“아침에 말했지. 궁 안에서는 묻지 말라고.”</p>
+<p>“묻지 않았습니다.”</p>
+<p>“표정을 보니 묻고 있더군.”</p>
+<p>이현은 원본을 내려다보았다. 지워진 줄에서 시선이 잠시 머물렀다. “그 종이는 관청으로 돌아간다. 네가 가진 것은 정서본뿐이어야 해.”</p>
+<p>“정서본에도 빈칸이 남았습니다.”</p>
+<p>“빈칸은 죄가 아니야.”</p>
+<p>“채운 뒤에는 죄가 됩니까?”</p>
+<p>군관은 대답하지 않았다. 손을 뻗어 정서본을 집으려다 멈췄다. 바깥에서 호출이 들렸다. 이현은 종이에서 눈을 떼고 몸을 돌렸다.</p>
+<p>“오늘은 네가 본 것을 누구에게도 말하지 마라.”</p>
+<p>“군관 나리도 봤습니까?”</p>
+<p>이현은 문턱에 선 채 잠시 멈췄다. “나는 문을 지켰다.”</p>
+<p>그는 나갔다. 금천은 종이를 내려다보았다. 문을 지킨 사람과 문이 열리는 것을 본 사람은 같은 사람일 수 있었다. 기록에는 그 차이가 없었다.</p>
+<p>해가 기울자 서리들은 정서본을 묶었다. 금천은 손을 씻었다. 물그릇에 먹물이 번져 얇은 안개처럼 흘렀다. 그는 소매에 숨긴 작은 쪽지에 지워진 줄의 길이와 구멍의 위치를 적었다. 글자는 쓰지 않았다. 글자를 쓰면 누군가의 이름을 되살릴 수도, 잘못된 사람을 그 자리에 세울 수도 있었다.</p>
+<p>궁문을 나서려 할 때 이현이 바깥에 서 있었다. 군관은 금천의 이름표를 확인했다. 그의 손가락이 명패를 잠시 눌렀다.</p>
+<p>“내일도 오나?”</p>
+<p>“부르면 옵니다.”</p>
+<p>“부르는 사람이 누구인지 확인해.”</p>
+<p>문이 닫혔다. 바깥의 골목에는 저녁 연기가 깔리고 있었다. 금천은 궁 안에서 본 문서의 순서를 떠올렸다. 문이 먼저 열리고, 칼이 뒤따랐다. 그러나 공식 기록은 칼이 먼저였다고 쓸 것이었다. 그는 기억 속에서 그 순서를 거듭 읽었다. 아직 종이는 아무것도 증언하지 않았다. 종이의 빈 곳을 지킨 것은 그날 자기 눈뿐이었다.</p><nav class="chapter-nav" aria-label="2화 이동"><a class="prev" href="#episode-01"><span class="k">이전 화</span>1화. 붉은 봉서</a><button type="button" class="toc" data-act="toc">목차</button><a class="next" href="#episode-03"><span class="k">다음 화</span>3화. 먹으로 지운 이름</a></nav></article>
+<article id="episode-03"><h2>3화. 먹으로 지운 이름</h2><p>어머니는 짐을 꾸릴 때 그릇부터 쌌다.</p>
+<p>“옷은 나중에 넣어도 돼. 깨지면 다시 살 수 없는 것부터 싸야지.”</p>
+<p>배소하는 바닥에 놓인 작은 약그릇을 헝겊으로 감쌌다. 약초 냄새가 방 안에 퍼졌다. 연화는 장부와 바느질 도구를 보자기에 나누어 담았다. 금천은 아버지의 책상 앞에 앉아 궁에서 가져온 문서의 자형을 기억해 옮기고 있었다. 그가 종이에 이름은 쓰지 않고 획의 순서만 표시하자 연화가 손을 뻗어 붓을 막았다.</p>
+<p>“그렇게 쓰면 누가 봐도 뭔가 숨긴 줄 알아.”</p>
+<p>“아무도 보면 안 돼.”</p>
+<p>“그럴 거면 왜 남겨?”</p>
+<p>금천은 붓을 내려놓았다. 어머니는 헝겊 매듭을 당겨 단단히 조였다. “남기는 일은 남기는 사람만 안다고 믿는 거냐. 기록은 손에서 떠나면 다른 사람의 것이 된다.”</p>
+<p>“이름을 지우는 사람이 이기게 둘 순 없습니다.”</p>
+<p>“이기고 지는 일이 아니야.” 어머니는 아들의 손등에 묻은 먹을 닦았다. “너는 이름을 살리겠다고 하지만, 그 이름이 네 손에 남아 있는 동안 네 동생도 위험해져.”</p>
+<p>연화는 장부의 끈을 묶고 나서 말했다. “나는 숨는 데 반대하지 않아. 다만 오라버니가 어디로 가는지 나도 알아야 해. 함께 살려면 함께 결정해야 하니까.”</p>
+<p>가족은 고향의 샘으로 갈 채비를 하기로 했다. 한양의 집은 군사들이 이미 기억했다. 샘가에는 어머니의 친척이 쓰던 낡은 움막이 있었다. 거기라면 며칠 몸을 숨길 수 있었다. 그러나 금천은 궁에서 본 문서와 붉은 봉서를 한곳에 두고 떠날 수 없었다. 그는 봉서를 숨긴 방바닥 아래를 확인했다. 어머니가 종이와 함께 얇은 삼베 조각을 넣어 두었다.</p>
+<p>“그걸 꺼내면 안 돼.” 어머니가 말했다.</p>
+<p>“잠시만 확인하겠습니다.”</p>
+<p>금천은 봉서의 열린 틈에 손톱을 넣었다. 안쪽에는 두 장이 겹쳐 있었다. 바깥쪽 명부의 글씨는 붉은 인주가 스며든 자리와 겹쳤다. 안쪽 종이의 필체는 더 가늘었다. 줄마다 이름이 적혔으나 절반은 먹으로 지워졌다. 지우는 붓은 같은 방향으로 움직이지 않았다. 어떤 자리는 왼쪽에서 오른쪽으로, 다른 자리는 아래서 위로 덮였다. 서로 다른 손이 지운 흔적이었다.</p>
+<p>“이 먹은 어제 쓴 것이 아닙니다.” 금천이 말했다. “아래에 있던 먹빛이 이미 옅어졌어요. 먼저 이름을 쓰고, 한참 뒤에 지웠습니다.”</p>
+<p>연화가 가까이 다가왔다. “그걸 어떻게 알아?”</p>
+<p>금천은 종이의 가장자리를 가리켰다. “번진 자리가 다릅니다. 지운 먹은 새것이라 번짐이 작고, 밑의 글씨는 종이 섬유를 타고 나왔어요.”</p>
+<p>어머니는 그 종이를 빼앗지 않았다. 대신 창문 쪽을 바라보았다. 골목에서 수레바퀴 소리가 들렸다가 멎었다. 이 집을 찾은 사람인지, 길을 지나던 사람인지 알 수 없었다.</p>
+<p>금천은 봉서를 펴서 이름을 읽으려 했다. 지워진 곳을 피해 남은 글씨만 더듬었다. “황보”라는 두 글자 뒤에 한 획이 남아 있었다. 또 다른 줄에는 “문”이 있었고, 관직 하나가 보였다. 그는 종이 가장자리의 구멍을 살폈다. 한 곳은 이름의 첫 글자를 가렸고, 다른 곳은 줄과 줄 사이를 꿰뚫었다. 명부가 접힌 상태에서 찌른 구멍이었다.</p>
+<p>“어떤 이름이었는지는 모릅니다.” 금천이 말했다. “하지만 지운 다음에 구멍을 냈습니다. 지워진 자리를 찾아내지 못하게 하려고 한 게 아니라, 오히려 지워진 줄을 표시한 것일 수도 있어요.”</p>
+<p>“누가 표시했는데?” 연화가 물었다.</p>
+<p>“아버지일지도 모릅니다.”</p>
+<p>“그걸 확인할 길은?”</p>
+<p>금천은 답하지 못했다. 그 순간 문밖에서 나무가 긁히는 소리가 났다. 연화가 보자기를 끌어당겼다. 어머니는 봉서를 삼베에 싸서 속주머니에 넣었다. 금천은 문서 위에 빈 종이를 덮었다.</p>
+<p>문이 열렸다. 동네의 심부름꾼이 고개를 내밀었다. 그는 새로 온 관청 사람들에게 집집마다 이름을 확인하라는 명을 받았다고 했다. 말투는 공손했지만 시선은 방 안을 훑었다. 책상 위의 먹, 쌓인 종이, 바닥의 짐에 머물렀다.</p>
+<p>“김유겸 어른은 돌아오셨습니까?”</p>
+<p>어머니는 고개를 저었다. “아직입니다.”</p>
+<p>“아드님은 관청에 나가신다지요?”</p>
+<p>“필사 일은 그만두었습니다.” 금천이 말했다.</p>
+<p>사내는 책상 쪽으로 한 걸음 다가왔다. 덮어 둔 종이의 귀퉁이에서 검은 획이 삐져나와 있었다. 금천은 손을 뻗어 그 종이를 덮으려 했다. 사내의 손이 먼저 닿았다.</p>
+<p>“무슨 글입니까?”</p>
+<p>연화가 장부를 펼쳤다. “솜과 바늘의 수량이에요. 제가 적었습니다.”</p>
+<p>사내는 그녀를 쳐다보았다. 연화는 눈을 피하지 않았다. 금천은 그 틈에 빈 종이를 잡아 몸 쪽으로 끌어당겼다. 종이 아래의 기록은 궁에서 본 획의 형태를 그린 것뿐이었다. 이름은 쓰지 않았다. 그런데도 심장이 빠르게 뛰었다.</p>
+<p>“아가씨가 장부를 쓰십니까?”</p>
+<p>“집안 살림은 제가 맡아요. 숫자를 틀리면 겨울을 나기 어렵습니다.”</p>
+<p>사내는 장부를 넘겨 몇 쪽을 훑었다. 바느질감과 약초의 수량이 실제 물건과 맞는지 물었다. 연화는 망설이지 않고 대답했다. 어머니는 짐을 다시 풀기 시작했다. 사내에게 보이도록 약그릇을 꺼내고 헝겊을 정리했다. 그 방은 도망갈 준비를 하는 집이 아니라, 살림을 이어 가는 집처럼 보였다.</p>
+<p>사내가 돌아간 뒤 연화는 장부를 덮었다.</p>
+<p>사내의 발소리가 골목 끝으로 사라지자 어머니는 그제야 숨을 내쉬었다. 연화는 장부를 펼쳐 방금 대답한 수량을 확인했다. “바늘이 하나 모자라.”</p>
+<p>“그 사람 앞에서 말한 수량과 다른 거니?” 금천이 물었다.</p>
+<p>“바늘은 내가 하나 숨겼어. 그런 질문을 받을 줄 몰랐지만, 모르는 척하려고.” 그녀는 장부의 숫자 옆에 작은 점을 찍었다. “빈칸은 나중에 내가 다시 봐도 알 수 있게 해야 해. 오라버니처럼 아무도 모르는 표식을 남기면, 결국 오라버니만 아는 비밀이 돼.”</p>
+<p>“나는 그걸 기록이라고 생각했어.”</p>
+<p>“기록은 읽을 사람이 있어야 해. 읽는 사람이 하나뿐이면 기억과 다를 게 없지.”</p>
+<p>연화는 장부의 안쪽을 펼쳐 보였다. 겉장에는 바느질감과 약초의 수량만 있었지만, 속표지에는 날짜와 물건이 오간 집의 이름이 작게 적혀 있었다. 어머니가 약초를 빌려 준 이웃과 돌려받은 날짜였다. 글씨는 간결했고, 각 항목 끝에는 같은 모양의 바늘땀 표시가 있었다.</p>
+<p>“이건 왜 숨기지 않았어?”</p>
+<p>“숨길 일이 아니니까. 사람들이 서로 빚진 걸 기억하는 장부야.” 연화는 페이지를 넘겼다. “아버지 문서처럼 권력자가 쓰는 종이만 기록은 아니야. 우리가 서로 어떻게 살았는지도 남길 수 있어.”</p>
+<p>금천은 그 글씨를 읽었다. 죽은 이름을 적은 명부와 살아 있는 사람의 빚을 적은 장부는 모두 이름을 품고 있었다. 다만 하나는 사람을 데려가려고, 다른 하나는 갚아 주려고 적었다. 그는 동생의 장부에서 표식 하나를 손가락으로 짚었다. 연화는 그 손을 가볍게 밀어냈다.</p>
+<p>“손대지 마. 내 장부는 내가 정리할 거야.”</p>
+<p>그 말에는 화가 아니라 경계가 있었다. 금천은 고개를 끄덕이고 손을 거두었다. 기록을 나누는 일은 종이를 건네는 데서 끝나지 않았다. 다른 사람이 자기 방식으로 쓰도록 물러나는 일도 필요했다.</p>
+<p>저녁이 되자 어머니는 작은 밥상을 차렸다. 쌀은 적었고, 국에는 말린 나물이 떠 있었다. 세 사람은 아버지의 빈 그릇을 상에 올리지 않았다. 연화는 밥을 나눈 뒤 자기 몫에서 한 숟가락을 덜어 작은 그릇에 담았다.</p>
+<p>“그건 누구 몫이니?” 금천이 물었다.</p>
+<p>“내일 약재상에 가져갈 거야. 만복이가 떠나기 전에 먹도록.”</p>
+<p>“그를 다시 만나면 위험해.”</p>
+<p>“그래서 약재상에게 맡길 거야. 내가 직접 가지 않더라도 그 아이가 혼자 길을 나서진 않게 해야지.”</p>
+<p>어머니는 나물국을 젓고는 연화의 그릇을 밀어 주었다. “네가 결정한 일이면, 네가 감당할 몫도 정해라. 너무 많이 주면 우리도 내일 굶는다.”</p>
+<p>연화는 한 숟가락을 다시 덜어 국에 넣었다. 금천은 그 모습을 보며 자신이 문서를 지킨다고 말할 때 정작 누구의 몫을 가져가고 있는지 생각했다. 종이를 숨기는 일은 가족의 살림과 분리될 수 없었다. 기록을 남기려면 먹을 것과 잠자리와 서로의 신뢰가 필요했다.</p>
+<p>그날 밤 그는 봉서를 보러 가지 않았다. 방바닥 아래를 열어 보면 안심할 수 있을 것 같았지만, 들여다볼 때마다 그 존재를 드러내는 일과 다르지 않았다. 대신 연화가 장부에 찍어 둔 점을 떠올렸다. 점은 그녀가 바늘 하나를 숨겼다는 뜻이었다. 다른 사람에게는 평범한 장부의 얼룩으로 보일 것이다. 기록이 살아남는 방식은 한 가지가 아니었다.</p>
+<p>“다음에는 네가 먼저 손을 뻗지 마.”</p>
+<p>“종이에 손이 갔습니다.”</p>
+<p>“사람에게 손이 갔어야지.”</p>
+<p>금천은 대꾸하지 않았다. 연화의 손등에는 장부 끈이 쓸어 붉은 자국이 남았다. 어머니는 그녀의 손을 씻겨 주었다. 물에 잉크와 먼지가 함께 풀렸다.</p>
+<p>그날 저녁 셋은 떠나지 않았다. 어머니는 집을 비우면 아버지가 돌아왔을 때 찾지 못할 수 있다고 했다. 대신 짐을 두 몫으로 나누었다. 하나는 언제든 들고 나갈 수 있게 문 가까이 두고, 나머지는 평소처럼 방 안에 남겼다. 금천은 봉서를 다시 싸서 옷 속에 감추려 했으나 어머니가 막았다.</p>
+<p>“내가 가지고 갈게.”</p>
+<p>“어머니께서 들고 계시면—”</p>
+<p>“너는 이미 눈에 띄었다. 종이를 가진 사람이 한 명 더 생기면 찾는 사람이 둘을 뒤질 거야.”</p>
+<p>연화가 바느질 상자를 열었다. 바닥의 나무판을 들어 올리자 안쪽에 좁은 공간이 나왔다. 그녀는 안감 안에 봉서를 넣고, 판을 덮었다. 실밥이 튀어나오지 않도록 가장자리를 눌렀다.</p>
+<p>“필요한 때까지 여기 있어.”</p>
+<p>금천은 봉서가 사라진 자리를 바라보았다. 손에 쥐고 있을 때보다 안심이 되지 않았다. 동시에 그 종이를 자기 몸에 숨기지 않아도 된다는 가벼움이 밀려왔다. 종이는 연화의 바느질 도구와 함께 놓였다. 그녀가 허락했기 때문이었다.</p>
+<p>밤이 깊자 금천은 궁에서 본 문서의 빈 줄을 기억해 보았다. 이름 대신 획의 길이, 먹의 농담, 구멍의 위치를 마음속으로 되짚었다. 기억은 종이보다 오래 갈 수 있을까. 그는 그 답을 알지 못했다. 다만 누군가 다른 손으로 종이를 지켰다는 사실은 분명했다.</p><nav class="chapter-nav" aria-label="3화 이동"><a class="prev" href="#episode-02"><span class="k">이전 화</span>2화. 문이 닫힌 궁</a><button type="button" class="toc" data-act="toc">목차</button><a class="next" href="#locked"><span class="k">다음 화</span>4화부터 유료 연재 🔒</a></nav></article>
+</main>
+<section class="locked" id="locked">
+<div class="card">
+<div class="mark">🔒</div>
+<h2>4화부터는 유료 연재·출간 준비 중입니다</h2>
+<p>1화 「붉은 봉서」부터 3화 「먹으로 지운 이름」까지는 무료로 읽으실 수 있습니다.</p>
+<p>4화 「돌아오지 않은 서리」부터 30화 「이름은 남는다」까지는 유료 연재와 출간을 준비하고 있습니다.</p>
+<p class="small">연재 일정과 구독 안내는 금천 블로그에서 가장 먼저 알립니다.</p>
+<a class="cta" href="https://blog.naver.com/ahnjunghyeon" target="_blank" rel="noopener">연재 소식 보기</a>
+</div>
+</section>
+<footer>금천(金泉), 붉은 봉서 · 필명: 금천金泉 · 역사적 배경을 바탕으로 한 허구의 장편소설</footer>
+<script>
+/* 읽기 도구 — 글자 크기 · 테마 · 목차 · 이어 읽기 · 진행률 */
+(function () {
+  var root = document.documentElement;
+  var KEY = { font: 'geumcheon.font', theme: 'geumcheon.theme', ep: 'geumcheon.episode' };
+  var FS = { small: 0.88, normal: 1, large: 1.2 };
+  var articles = [].slice.call(document.querySelectorAll('article[id^="episode-"]'));
+  var tocNav = document.querySelector('nav[aria-label="회차 목차"]') || document.querySelector('nav');
+  var audio = document.querySelector('audio');
+
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ── 글자 크기 ── */
+  var fontBtns = [].slice.call(document.querySelectorAll('[data-font]'));
+  function applyFont(mode) {
+    if (!FS[mode]) mode = 'normal';
+    root.style.setProperty('--fs', FS[mode]);
+    fontBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.font === mode)); });
+    set(KEY.font, mode);
+  }
+  fontBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyFont(b.dataset.font); });
+  });
+
+  /* ── 테마 ── */
+  var themeBtns = [].slice.call(document.querySelectorAll('[data-theme-btn]'));
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(mode) {
+    if (mode !== 'night' && mode !== 'paper') mode = 'paper';
+    if (mode === 'night') root.setAttribute('data-theme', 'night');
+    else root.removeAttribute('data-theme');
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeBtn === mode)); });
+    if (themeMeta) themeMeta.setAttribute('content', mode === 'night' ? '#14120e' : '#f2eadb');
+    set(KEY.theme, mode);
+  }
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.dataset.themeBtn); });
+  });
+
+  /* ── 목차 · 이어 읽기 ── */
+  function goToc() {
+    var target = tocNav || articles[0];
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function goEpisode(n) {
+    var a = document.getElementById('episode-' + ('0' + n).slice(-2));
+    if (!a) return;
+    a.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', '#episode-' + ('0' + n).slice(-2)); } catch (e) {}
+  }
+  var resumeBtn = document.querySelector('[data-act="resume"]');
+  var saved = parseInt(get(KEY.ep), 10);
+  if (!(saved >= 1 && saved <= articles.length)) saved = 0;
+  function paintResume() {
+    if (!resumeBtn) return;
+    if (saved > 0) {
+      resumeBtn.textContent = '이어 읽기 · ' + saved + '화';
+      resumeBtn.classList.add('is-hot');
+      resumeBtn.title = saved + '화로 이동';
+    } else {
+      resumeBtn.textContent = '이어 읽기';
+    }
+  }
+  paintResume();
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.dataset.act;
+    if (act === 'toc') { e.preventDefault(); goToc(); }
+    if (act === 'resume') {
+      e.preventDefault();
+      if (saved > 0) goEpisode(saved);
+      else goToc();
+    }
+  });
+
+  /* ── 진행률 · 현재 화수 ── */
+  var bar = document.querySelector('#read-progress i');
+  var current = 0, started = false, ticking = false;
+
+  function measure() {
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var ratio = max > 0 ? Math.min(1, Math.max(0, doc.scrollTop / max)) : 0;
+    if (bar) bar.style.width = (ratio * 100).toFixed(2) + '%';
+
+    var idx = 1;
+    for (var i = 0; i < articles.length; i++) {
+      if (articles[i].getBoundingClientRect().top <= 160) idx = i + 1;
+    }
+    if (idx !== current) {
+      current = idx;
+      if (started && idx > 0) { saved = idx; set(KEY.ep, String(idx)); paintResume(); }
+    }
+  }
+  function onScroll() {
+    if (!started) started = true;
+    if (!ticking) { ticking = true; window.requestAnimationFrame(measure); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', measure);
+  measure();
+
+  /* ── 이어 읽기 안내 ── */
+  var toast = document.getElementById('toast');
+  if (toast && saved > 1) {
+    var span = document.createElement('span');
+    span.textContent = '지난번에는 ' + saved + '화까지 읽으셨습니다.';
+    var go = document.createElement('button');
+    go.type = 'button';
+    go.textContent = '이어 읽기';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'x';
+    close.setAttribute('aria-label', '안내 닫기');
+    close.textContent = '×';
+    toast.appendChild(span); toast.appendChild(go); toast.appendChild(close);
+    toast.classList.add('on');
+    go.addEventListener('click', function () { toast.classList.remove('on'); goEpisode(saved); });
+    close.addEventListener('click', function () { toast.classList.remove('on'); });
+    setTimeout(function () { toast.classList.remove('on'); }, 12000);
+  }
+
+  /* ── 저장된 설정 복원 ── */
+  applyTheme(get(KEY.theme) || 'paper');
+  applyFont(get(KEY.font) || 'normal');
+
+  /* ── 배경음악: 한 번 재생하면 화를 넘겨도 이어지도록 ── */
+  if (audio) {
+    audio.setAttribute('loop', '');
+    audio.addEventListener('play', function () {
+      try { sessionStorage.setItem('geumcheon.audio', audio.currentTime.toFixed(1)); } catch (e) {}
+    });
+    try {
+      var t = parseFloat(sessionStorage.getItem('geumcheon.audio'));
+      if (t > 0) audio.currentTime = t;
+    } catch (e) {}
+  }
+})();
+
+</script>
+</body>
+</html>
