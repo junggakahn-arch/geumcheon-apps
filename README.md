@@ -9,6 +9,7 @@
 |---|---|---|
 | 🏠 **포털** | https://junggakahn-arch.github.io/geumcheon-apps/ | 아래 도구 3종과 소설 미리보기로 가는 첫 화면 |
 | 📖 **『금천(金泉), 붉은 봉서』 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/novel/ | **1~3화 무료** · 표지 삽화 · 사극 OST · 야간 먹색 테마 |
+| 👑 **《그림자 제왕록(帝王錄)》 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/emperor/ | 태종 이방원과 숨은 책사 금천 · **1~3화 무료** · 표지·삽화 4장 · 테마 음원 |
 | 📚 **유페이퍼 작가 홈** | https://geumcheonnovel.upaper.kr | 전자책 **정가 9,900원** · 유페이퍼 출간 준비·심사 중 |
 | ✍️ **금천 블로그** | https://blog.naver.com/ahnjunghyeon | 연재·출간 소식, 소설 뒷이야기 |
 
@@ -34,6 +35,20 @@
 - 웹 미리보기에는 **1~3화 본문만** 싣습니다. 4~30화 본문은 이 저장소에 넣지 않고 유페이퍼 전자책으로만 판매합니다.
 - 읽기 도구: 글자 크기(작게·보통·크게), 한지/야간 테마, 회차 목차, 이어 읽기(브라우저에 저장), 읽기 진행률, 배경 음악(`geumcheon_theme.mp3`) 반복 재생.
 
+## 《그림자 제왕록(帝王錄)》 — 태종 이방원과 숨은 책사 금천(金泉)
+
+고려가 저물고 조선이 열리던 격변의 세월, 왕도 장수도 되지 않고 왕이 될 사람의 뒤에서 판을 짠 책사 **금천(金泉)**의 사십 년을 담은 전 31화 대하 역사소설입니다.
+
+| 구분 | 내용 |
+|---|---|
+| 무료 공개 | **1화 「과거장의 먹향, 두 그림자의 조우」 ~ 3화 「북경 가는 길, 연왕 주체와의 은밀한 눈맞춤」** — https://junggakahn-arch.github.io/geumcheon-apps/emperor/ |
+| 유료 출간 | **4화 ~ 31화(28화)** — 유페이퍼 전자책, 출간 기념가 **7,900원 예정** · 포스타입 「금천의 기록실」 유료 연재 준비 중 |
+| 작가 홈·채널 | https://geumcheonnovel.upaper.kr · https://www.postype.com/@geumcheon |
+
+- 웹 미리보기에는 **1~3화 본문만** 싣습니다. 4~31화 본문은 이 저장소에 넣지 않습니다.
+- 삽화 4장(표지·1~3화)은 웹용으로 줄인 JPEG(`cover.jpg`, `ep01~03.jpg`)이고, 테마 음원은 128kbps MP3(`theme.mp3`)입니다.
+- 읽기 도구는 『붉은 봉서』 미리보기와 같은 방식(글자 크기·한지/야간·목차·이어 읽기·진행률·배경 음악 반복)입니다.
+
 ## 구조
 
 ```
@@ -44,6 +59,10 @@ hygiene/index.html    ③ 위생·원가 일일 점검표
 novel/index.html      『금천(金泉), 붉은 봉서』 1~3화 무료 미리보기
 novel/01_cover.png    표지 삽화
 novel/geumcheon_theme.mp3  배경 음악
+emperor/index.html    《그림자 제왕록》 1~3화 무료 미리보기
+emperor/cover.jpg     표지 삽화 (웹용)
+emperor/ep01~03.jpg   1~3화 삽화 (웹용)
+emperor/theme.mp3     테마 음원
 ```
 
 모든 페이지가 **단일 HTML 파일**(CSS·JS 내장)이라 파일 하나만 고치면 바로 반영됩니다. 외부 라이브러리를 쓰지 않습니다(글꼴만 Google Fonts 사용).
@@ -58,6 +77,8 @@ novel/geumcheon_theme.mp3  배경 음악
 - **사주 세운(2027)**: `saju/index.html`의 `var Y27S=3, Y27B=7;`(2027 정미년)과 본문의 '2027' 문구를 함께 바꾸면 됩니다. 해가 바뀌면 이 두 군데만 수정하세요. 계산식: 천간 `(연도-4) % 10`, 지지 `(연도-4) % 12`.
 - **소설 미리보기 잠금 안내(4~30화 CTA)** — `novel/index.html`의 `<section class="locked" id="locked">` 블록. 가격·판매 상태가 바뀌면 여기 문구와 두 버튼(유페이퍼·블로그) 주소를 함께 고칩니다.
 - **소설 회차 목록** — `novel/index.html`의 `<nav aria-label="회차 목차">` 안 `<span class="lock">` 목록.
+- **《그림자 제왕록》 잠금 안내(4~31화 CTA)** — `emperor/index.html`의 `<section class="locked" id="locked">` 안 `.routes` 두 카드(유페이퍼 가격·포스타입 주소). 판매가 시작되면 배지·버튼 주소를 바꿉니다.
+- **《그림자 제왕록》 본문** — `emperor/index.html`의 `<article id="episode-01~03">`. 원고를 고칠 때는 저장소 밖 로컬 스크립트 `work/geumcheon-apps/build_emperor.py`가 `downloads/그림자_제왕록_1~3화_홍보미리보기.md`를 읽어 HTML을 다시 뽑습니다(4화 이후 정본은 읽지 않음).
 
 ## 계산·해석 기준 (알아 둘 점)
 
