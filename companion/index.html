@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>병원동행매니저 | 금천 웹앱</title>
+<meta name="description" content="병원 동행 매니저를 지역·전문 분야로 찾고, 예약·배차·결제·정산·리뷰·위치 공유까지 한 화면에서 관리하는 무료 웹앱입니다.">
+<meta name="theme-color" content="#221b16">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fbf8f3;--ink:#241d17;--sub:#6f6257;--line:#e6ddcf;--card:#fff;--gold:#b8862b;--gold-soft:#f3e7cd;--ok:#1f7a4d;--bad:#c0392b;--blue:#2563eb}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+.bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:#221b16;color:#f7efe1}
+.bar a{color:#e8d6b3;text-decoration:none;font-size:13px;flex:0 0 auto}
+.bar h1{font-size:15px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin-bottom:12px;box-shadow:0 1px 2px rgba(40,30,20,.04)}
+.card h2{font-size:14.5px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+label{font-size:13px;color:var(--sub);display:block;margin:0 0 5px}
+.field{margin-bottom:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn{display:inline-block;border:0;border-radius:11px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--gold);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok)}.btn.bad{background:var(--bad)}.btn.blue{background:var(--blue)}
+.btn.small{padding:7px 10px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:default}
+.mgr{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;background:#fffdf8}
+.mgr .top{display:flex;gap:11px;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.mgr h3{margin:0;font-size:16px}
+.meta{font-size:12.5px;color:var(--sub)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.tags span{font-size:11px;color:#6b4c12;background:#f7efe0;border-radius:6px;padding:3px 7px}
+.price{font-weight:800;color:var(--gold)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:3px 9px;background:#f3e7cd;color:#6b4c12}
+.badge.ok{background:#e2f2e8;color:var(--ok)}.badge.bad{background:#fbe7e4;color:var(--bad)}.badge.blue{background:#e3ebfd;color:var(--blue)}
+.booking{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.booking h3{margin:0 0 4px;font-size:15px}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.sum div{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.sum b{display:block;font-size:16px}
+.sum span{font-size:11.5px;color:var(--sub)}
+.noti{font-size:13.5px;padding:9px 0;border-bottom:1px solid #f0e7d8}
+.noti:last-child{border-bottom:0}
+.noti small{color:var(--sub);display:block;font-size:11.5px}
+.empty{color:var(--sub);font-size:13.5px;text-align:center;padding:14px 0}
+.modal{position:fixed;inset:0;background:rgba(30,22,14,.55);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px}
+.sheet h2{margin:0 0 12px;font-size:18px}
+.review{border-top:1px solid #f0e7d8;padding:9px 0;font-size:13.5px}
+.stars{color:var(--gold);letter-spacing:2px}
+.fee{background:#f7efe0;border-radius:12px;padding:12px;font-size:14px;margin:11px 0}
+.fee b{float:right}
+.note{font-size:11.5px;color:#8b7d6f;line-height:1.7;padding:4px 2px}
+footer{text-align:center;font-size:11.5px;color:#9a8b7c;line-height:1.7;padding:18px 14px 6px}
+</style>
+</head>
+<body>
+<header class="bar"><a href="../">← 금천 웹앱</a><h1>🏥 병원동행매니저</h1></header>
+<div class="wrap">
+
+<section class="card">
+  <h2><span class="dot"></span>동행 매니저 찾기</h2>
+  <div class="field"><label for="q">검색 (이름·병원·전문 분야)</label><input id="q" type="search" placeholder="예: 투석, 해운대백병원, 김순자"></div>
+  <div class="grid2">
+    <div class="field"><label for="region">지역</label>
+      <select id="region"><option value="">전체 지역</option><option>부산 해운대구</option><option>부산 부산진구</option><option>부산 동래구</option><option>부산 남구</option><option>서울 강남구</option><option>서울 송파구</option></select></div>
+    <div class="field"><label for="sort">정렬</label>
+      <select id="sort"><option value="rating">평점 높은 순</option><option value="priceAsc">요금 낮은 순</option><option value="jobs">동행 많은 순</option></select></div>
+  </div>
+  <div id="mgrList"></div>
+</section>
+
+<section class="card">
+  <h2><span class="dot"></span>내 예약</h2>
+  <div id="bookingList"></div>
+</section>
+
+<section class="card">
+  <h2><span class="dot"></span>정산 요약</h2>
+  <div class="sum">
+    <div><b id="sumPaid">0원</b><span>결제 완료</span></div>
+    <div><b id="sumSettle">0원</b><span>매니저 정산액</span></div>
+    <div><b id="sumFee">0원</b><span>플랫폼 수수료 10%</span></div>
+  </div>
+  <p class="note">정산액은 결제 완료 건의 90%입니다. 이 앱은 시뮬레이션이며 실제 결제는 일어나지 않습니다.</p>
+</section>
+
+<section class="card">
+  <h2><span class="dot"></span>알림</h2>
+  <div id="notiList"></div>
+</section>
+
+<p class="note">※ 예약·알림·리뷰는 이 기기의 브라우저(localStorage)에만 저장되고 서버로 전송되지 않습니다. 매니저 정보는 예시 데이터입니다.</p>
+<footer>만든 사람 <b>금천(안중현)</b> · © 2026 금천</footer>
+</div>
+
+<div class="modal" id="profileModal"><div class="sheet" id="profileSheet"></div></div>
+
+<div class="modal" id="bookModal"><div class="sheet">
+  <h2 id="bookTitle">예약하기</h2>
+  <form id="bkForm">
+    <div class="field"><label for="bkHospital">병원</label><input id="bkHospital" required placeholder="예: 해운대백병원"></div>
+    <div class="grid2">
+      <div class="field"><label for="bkDate">날짜</label><input id="bkDate" type="date" required></div>
+      <div class="field"><label for="bkTime">시간</label><input id="bkTime" type="time" value="09:00" required></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="bkHours">동행 시간</label>
+        <select id="bkHours"><option value="1">1시간</option><option value="2" selected>2시간</option><option value="3">3시간</option><option value="4">4시간</option></select></div>
+      <div class="field"><label for="bkPickup">픽업 장소</label><input id="bkPickup" placeholder="예: 자택 앞"></div>
+    </div>
+    <div class="field"><label for="bkMemo">요청 사항</label><textarea id="bkMemo" rows="2" placeholder="예: 휠체어 이동 도움, 검사 결과 메모 부탁드립니다"></textarea></div>
+    <div class="fee" id="feeBox"></div>
+    <div class="actions">
+      <button class="btn" type="submit" id="bkSubmit">예약 신청</button>
+      <button class="btn ghost" type="button" id="bkCancel">취소</button>
+    </div>
+  </form>
+</div></div>
+
+<div class="modal" id="reviewModal"><div class="sheet">
+  <h2>리뷰 작성</h2>
+  <form id="rvForm">
+    <div class="field"><label for="rvStars">별점</label>
+      <select id="rvStars"><option value="5">★★★★★ 5점</option><option value="4">★★★★ 4점</option><option value="3">★★★ 3점</option><option value="2">★★ 2점</option><option value="1">★ 1점</option></select></div>
+    <div class="field"><label for="rvText">후기</label><textarea id="rvText" rows="3" required placeholder="동행이 어땠는지 적어 주세요"></textarea></div>
+    <div class="actions">
+      <button class="btn" type="submit">리뷰 등록</button>
+      <button class="btn ghost" type="button" id="rvCancel">취소</button>
+    </div>
+  </form>
+</div></div>
+
+<script>
+var MANAGERS=[
+ {id:"m1",name:"김순자",emoji:"👩‍⚕️",region:"부산 해운대구",hospitals:["해운대백병원","해운대부민병원"],tags:["투석 동행","휠체어","검사 안내"],rate:15000,jobs:214,rating:4.9,career:"요양보호사 9년, 병원 동행 214건. 투석·항암 일정 동행 경험이 많습니다.",reviews:[{stars:5,text:"검사 순서를 미리 챙겨 주셔서 대기가 짧았어요.",by:"보호자 박○○"},{stars:5,text:"어머니가 편안해하셨습니다.",by:"보호자 이○○"}]},
+ {id:"m2",name:"박정호",emoji:"🧑‍⚕️",region:"부산 부산진구",hospitals:["부산백병원","좋은문화병원"],tags:["입퇴원 수속","재활 동행"],rate:14000,jobs:167,rating:4.8,career:"간호조무사 출신, 입퇴원 수속과 재활치료 동행 전문입니다.",reviews:[{stars:5,text:"입원 수속을 척척 도와주셨어요.",by:"보호자 김○○"}]},
+ {id:"m3",name:"이영미",emoji:"👩",region:"부산 동래구",hospitals:["동래봉생병원","부산의료원"],tags:["치매 어르신","외래 동행"],rate:13000,jobs:143,rating:4.9,career:"치매 어르신 외래 동행 경험이 풍부하고, 진료 내용을 보호자에게 꼼꼼히 전해 드립니다.",reviews:[{stars:5,text:"진료 내용을 메모해서 보내 주셨어요.",by:"보호자 최○○"}]},
+ {id:"m4",name:"최동현",emoji:"🧔",region:"부산 남구",hospitals:["부산성모병원","좋은강안병원"],tags:["야간 동행","응급실 동행"],rate:16000,jobs:98,rating:4.7,career:"야간·응급실 동행 가능. 차량 동행(자차) 협의 가능합니다.",reviews:[{stars:4,text:"밤늦게도 와 주셔서 감사했습니다.",by:"보호자 정○○"}]},
+ {id:"m5",name:"한지혜",emoji:"👩‍🦰",region:"서울 강남구",hospitals:["강남세브란스병원","삼성서울병원"],tags:["건강검진","외국인 동행"],rate:20000,jobs:186,rating:5.0,career:"종합검진 동행과 영어 응대 가능. 검사 전 주의사항 안내까지 챙깁니다.",reviews:[{stars:5,text:"검진 동선이 매끄러웠어요.",by:"보호자 한○○"}]},
+ {id:"m6",name:"오민석",emoji:"👨",region:"서울 송파구",hospitals:["서울아산병원","강동경희대병원"],tags:["항암 동행","장거리 이동"],rate:19000,jobs:121,rating:4.8,career:"항암 치료 일정 동행과 장거리 이동 보조 경험이 많습니다.",reviews:[{stars:5,text:"긴 치료 시간에도 세심하셨어요.",by:"보호자 오○○"}]},
+ {id:"m7",name:"정미경",emoji:"👵",region:"부산 해운대구",hospitals:["해운대백병원","센텀의료재단"],tags:["안과 수술","당일 수술"],rate:12000,jobs:87,rating:4.6,career:"백내장 등 당일 수술 동행 전문. 수술 후 귀가까지 함께합니다.",reviews:[{stars:5,text:"수술 후 집까지 안전하게 모셔다 주셨어요.",by:"보호자 윤○○"}]},
+ {id:"m8",name:"강태윤",emoji:"🧑",region:"부산 부산진구",hospitals:["부산백병원","인제대학교부산백병원"],tags:["정형외과","물리치료"],rate:13500,jobs:76,rating:4.7,career:"정형외과·물리치료 정기 동행. 목발·보조기 이동 보조 가능합니다.",reviews:[{stars:4,text:"재활 일정마다 함께해 주십니다.",by:"보호자 강○○"}]}
+];
+var KEY="companion_v1";
+var state=load();
+var selectedMgr=null, reviewBookingId=null;
+
+function load(){
+  try{var raw=localStorage.getItem(KEY); if(raw) return JSON.parse(raw);}catch(e){}
+  return {bookings:[{id:"seed1",mgrId:"m5",hospital:"강남세브란스병원",date:"2026-12-20",time:"09:00",hours:2,pickup:"자택 앞",memo:"건강검진 동행",fee:45000,status:"ok",paid:true,reviewed:false}],
+          notifications:[{text:"한지혜 매니저가 예약을 수락했습니다.",at:"2026-12-14 10:00"}],
+          extraReviews:{}};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function won(n){return n.toLocaleString("ko-KR")+"원";}
+function mgrById(id){for(var i=0;i<MANAGERS.length;i++) if(MANAGERS[i].id===id) return MANAGERS[i]; return null;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function notify(text){state.notifications.unshift({text:text,at:new Date().toLocaleString("ko-KR")});}
+function feeOf(m,hours){return m.rate*hours+5000;}
+function stars(n){var s="";for(var i=0;i<5;i++) s+= i<n?"★":"☆"; return s;}
+function statusBadge(b){
+  var map={pending:["수락 대기",""],ok:["확정","ok"],rejected:["거절됨","bad"],done:["동행 완료","blue"],cancelled:["취소됨","bad"]};
+  var m=map[b.status]||[b.status,""];
+  return '<span class="badge '+m[1]+'">'+m[0]+"</span>"+(b.paid?' <span class="badge ok">결제 완료</span>':"");
+}
+
+function renderManagers(){
+  var q=document.getElementById("q").value.trim();
+  var region=document.getElementById("region").value;
+  var sort=document.getElementById("sort").value;
+  var list=MANAGERS.filter(function(m){
+    if(region&&m.region!==region) return false;
+    if(!q) return true;
+    var hay=m.name+" "+m.region+" "+m.hospitals.join(" ")+" "+m.tags.join(" ");
+    return hay.indexOf(q)>=0;
+  });
+  list.sort(function(a,b){
+    if(sort==="priceAsc") return a.rate-b.rate;
+    if(sort==="jobs") return b.jobs-a.jobs;
+    return b.rating-a.rating;
+  });
+  var box=document.getElementById("mgrList");
+  if(!list.length){box.innerHTML='<div class="empty">조건에 맞는 매니저가 없습니다.</div>';return;}
+  box.innerHTML=list.map(function(m){
+    return '<article class="mgr" data-mgr="'+m.id+'"><div class="top"><div class="avatar">'+m.emoji+'</div><div>'
+      +"<h3>"+esc(m.name)+" 매니저</h3>"
+      +'<div class="meta">'+esc(m.region)+" · ★ "+m.rating.toFixed(1)+" · 동행 "+m.jobs+"건</div>"
+      +'<div class="meta">'+esc(m.hospitals.join(", "))+"</div></div></div>"
+      +'<div class="tags">'+m.tags.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+"</div>"
+      +'<div>시간당 <span class="price">'+won(m.rate)+'</span> <span class="meta">(이동비 5,000원 별도)</span></div>'
+      +'<div class="actions"><button class="btn small ghost" data-act="profile" data-id="'+m.id+'">프로필·리뷰</button>'
+      +'<button class="btn small" data-act="book" data-id="'+m.id+'">예약하기</button></div></article>';
+  }).join("");
+}
+
+function renderBookings(){
+  var box=document.getElementById("bookingList");
+  if(!state.bookings.length){box.innerHTML='<div class="empty">아직 예약이 없습니다. 위에서 매니저를 골라 예약해 보세요.</div>';}
+  else box.innerHTML=state.bookings.map(function(b){
+    var m=mgrById(b.mgrId);
+    var acts="";
+    if(b.status==="pending") acts+='<button class="btn small ok" data-bact="accept" data-id="'+b.id+'">매니저 수락(시뮬레이션)</button><button class="btn small bad" data-bact="reject" data-id="'+b.id+'">거절</button>';
+    if(b.status==="ok"&&!b.paid) acts+='<button class="btn small blue" data-bact="pay" data-id="'+b.id+'">결제하기</button>';
+    if(b.status==="ok") acts+='<button class="btn small ghost" data-bact="location" data-id="'+b.id+'">위치 공유</button><button class="btn small ok" data-bact="done" data-id="'+b.id+'">동행 완료</button>';
+    if(b.status==="done"&&!b.reviewed) acts+='<button class="btn small" data-bact="review" data-id="'+b.id+'">리뷰 작성</button>';
+    if(b.status==="pending"||b.status==="ok") acts+='<button class="btn small ghost" data-bact="cancel" data-id="'+b.id+'">예약 취소</button>';
+    return '<article class="booking" data-booking="'+b.id+'"><h3>'+esc(b.hospital)+" · "+esc(m?m.name:"")+" 매니저</h3>"
+      +'<div class="meta">'+esc(b.date)+" "+esc(b.time)+" · "+b.hours+"시간 · 픽업: "+esc(b.pickup||"-")+"</div>"
+      +(b.memo?'<div class="meta">요청: '+esc(b.memo)+"</div>":"")
+      +'<div style="margin:7px 0">'+statusBadge(b)+' <b>'+won(b.fee)+"</b></div>"
+      +(b.location?'<div class="meta">📍 위치 공유 중: '+esc(b.location)+"</div>":"")
+      +'<div class="actions">'+acts+"</div></article>";
+  }).join("");
+  var paid=state.bookings.filter(function(b){return b.paid;}).reduce(function(s,b){return s+b.fee;},0);
+  document.getElementById("sumPaid").textContent=won(paid);
+  document.getElementById("sumSettle").textContent=won(Math.round(paid*0.9));
+  document.getElementById("sumFee").textContent=won(paid-Math.round(paid*0.9));
+}
+
+function renderNoti(){
+  var box=document.getElementById("notiList");
+  if(!state.notifications.length){box.innerHTML='<div class="empty">알림이 없습니다.</div>';return;}
+  box.innerHTML=state.notifications.slice(0,20).map(function(n){
+    return '<div class="noti">'+esc(n.text)+"<small>"+esc(n.at)+"</small></div>";
+  }).join("");
+}
+function renderAll(){renderManagers();renderBookings();renderNoti();}
+
+function openProfile(id){
+  var m=mgrById(id); if(!m) return;
+  var reviews=m.reviews.concat(state.extraReviews[id]||[]);
+  document.getElementById("profileSheet").innerHTML=
+    '<div class="top" style="display:flex;gap:11px;align-items:center"><div class="avatar">'+m.emoji+"</div><div><h2 style='margin:0'>"+esc(m.name)+" 매니저</h2>"
+    +'<div class="meta">'+esc(m.region)+" · ★ "+m.rating.toFixed(1)+" · 동행 "+m.jobs+"건 · 시간당 "+won(m.rate)+"</div></div></div>"
+    +"<p>"+esc(m.career)+"</p>"
+    +'<div class="tags">'+m.tags.map(function(t){return "<span>"+esc(t)+"</span>";}).join("")+"</div>"
+    +'<div class="meta">주요 병원: '+esc(m.hospitals.join(", "))+"</div>"
+    +"<h3>리뷰 "+reviews.length+"건</h3>"
+    +reviews.map(function(r){return '<div class="review"><span class="stars">'+stars(r.stars)+"</span> "+esc(r.text)+'<div class="meta">'+esc(r.by)+"</div></div>";}).join("")
+    +'<div class="actions"><button class="btn" data-act="book" data-id="'+m.id+'">이 매니저 예약하기</button>'
+    +'<button class="btn ghost" id="profileClose">닫기</button></div>';
+  document.getElementById("profileModal").classList.add("open");
+  document.getElementById("profileClose").addEventListener("click",function(){document.getElementById("profileModal").classList.remove("open");});
+}
+
+function updateFee(){
+  if(!selectedMgr) return;
+  var hours=parseInt(document.getElementById("bkHours").value,10);
+  document.getElementById("feeBox").innerHTML="동행료 "+won(selectedMgr.rate)+" × "+hours+"시간 + 이동비 5,000원 <b>합계 "+won(feeOf(selectedMgr,hours))+"</b>";
+}
+function openBook(id){
+  selectedMgr=mgrById(id); if(!selectedMgr) return;
+  document.getElementById("profileModal").classList.remove("open");
+  document.getElementById("bookTitle").textContent=selectedMgr.name+" 매니저 예약하기";
+  document.getElementById("bkHospital").value=selectedMgr.hospitals[0];
+  var d=new Date(Date.now()+86400000);
+  document.getElementById("bkDate").value=d.toISOString().slice(0,10);
+  updateFee();
+  document.getElementById("bookModal").classList.add("open");
+}
+
+document.getElementById("q").addEventListener("input",renderManagers);
+document.getElementById("region").addEventListener("change",renderManagers);
+document.getElementById("sort").addEventListener("change",renderManagers);
+document.getElementById("bkHours").addEventListener("change",updateFee);
+document.getElementById("bkCancel").addEventListener("click",function(){document.getElementById("bookModal").classList.remove("open");});
+document.getElementById("rvCancel").addEventListener("click",function(){document.getElementById("reviewModal").classList.remove("open");});
+
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t.classList&&t.classList.contains("modal")){t.classList.remove("open");return;}
+  var act=t.getAttribute&&t.getAttribute("data-act");
+  if(act==="profile") openProfile(t.getAttribute("data-id"));
+  if(act==="book") openBook(t.getAttribute("data-id"));
+  var bact=t.getAttribute&&t.getAttribute("data-bact");
+  if(!bact) return;
+  var id=t.getAttribute("data-id");
+  var b=null;
+  for(var i=0;i<state.bookings.length;i++) if(state.bookings[i].id===id) b=state.bookings[i];
+  if(!b) return;
+  var m=mgrById(b.mgrId);
+  if(bact==="accept"){b.status="ok";notify((m?m.name:"")+" 매니저가 예약을 수락했습니다. ("+b.hospital+")");}
+  if(bact==="reject"){b.status="rejected";notify((m?m.name:"")+" 매니저가 예약을 거절했습니다. 다른 매니저를 골라 주세요.");}
+  if(bact==="pay"){b.paid=true;notify(b.hospital+" 예약 "+won(b.fee)+" 결제가 완료됐습니다.");}
+  if(bact==="done"){b.status="done";notify(b.hospital+" 동행이 완료됐습니다. 리뷰를 남겨 주세요.");}
+  if(bact==="cancel"){b.status="cancelled";notify(b.hospital+" 예약이 취소됐습니다.");}
+  if(bact==="location"){b.location=b.hospital+" 정문 앞 (시뮬레이션)";notify("매니저 위치 공유가 시작됐습니다: "+b.location);}
+  if(bact==="review"){reviewBookingId=id;document.getElementById("reviewModal").classList.add("open");return;}
+  save();renderAll();
+});
+
+document.getElementById("bkForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!selectedMgr) return;
+  var hours=parseInt(document.getElementById("bkHours").value,10);
+  var b={id:"b"+Date.now(),mgrId:selectedMgr.id,
+    hospital:document.getElementById("bkHospital").value.trim(),
+    date:document.getElementById("bkDate").value,
+    time:document.getElementById("bkTime").value,
+    hours:hours,pickup:document.getElementById("bkPickup").value.trim(),
+    memo:document.getElementById("bkMemo").value.trim(),
+    fee:feeOf(selectedMgr,hours),status:"pending",paid:false,reviewed:false};
+  state.bookings.unshift(b);
+  notify(selectedMgr.name+" 매니저에게 "+b.hospital+" 예약을 신청했습니다. 수락을 기다리는 중입니다.");
+  save();
+  document.getElementById("bookModal").classList.remove("open");
+  renderAll();
+});
+
+document.getElementById("rvForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var b=null;
+  for(var i=0;i<state.bookings.length;i++) if(state.bookings[i].id===reviewBookingId) b=state.bookings[i];
+  if(!b) return;
+  var starsVal=parseInt(document.getElementById("rvStars").value,10);
+  var text=document.getElementById("rvText").value.trim();
+  if(!state.extraReviews[b.mgrId]) state.extraReviews[b.mgrId]=[];
+  state.extraReviews[b.mgrId].unshift({stars:starsVal,text:text,by:"내 리뷰"});
+  b.reviewed=true;
+  notify("리뷰가 등록됐습니다. 감사합니다.");
+  save();
+  document.getElementById("reviewModal").classList.remove("open");
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>
