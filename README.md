@@ -1,25 +1,26 @@
 # 금천 웹앱 (geumcheon-apps)
 
-금천(안중현)의 **무료 실무 도구 3종**과 창작 역사소설 **『금천(金泉), 붉은 봉서』 무료 미리보기**를 한곳에 모은 사이트입니다.
+금천(안중현)의 **무료 실무 도구 4종**과 창작 역사소설 **『금천(金泉), 붉은 봉서』 무료 미리보기**를 한곳에 모은 사이트입니다.
 서버 없이 GitHub Pages로만 돌아가므로 **운영 비용 0원**입니다.
 
 ## 지금 바로 열기
 
 | 무엇 | 주소 | 한 줄 설명 |
 |---|---|---|
-| 🏠 **포털** | https://junggakahn-arch.github.io/geumcheon-apps/ | 아래 도구 3종과 소설 미리보기로 가는 첫 화면 |
+| 🏠 **포털** | https://junggakahn-arch.github.io/geumcheon-apps/ | 아래 도구 4종과 소설 미리보기로 가는 첫 화면 |
 | 📖 **『금천(金泉), 붉은 봉서』 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/novel/ | **1~3화 무료** · 표지 삽화 · 사극 OST · 야간 먹색 테마 |
 | 👑 **《그림자 제왕록(帝王錄)》 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/emperor/ | 태종 이방원과 숨은 책사 금천 · **1~3화 무료** · 표지·삽화 4장 · 테마 음원 |
 | 📚 **유페이퍼 작가 홈** | https://geumcheonnovel.upaper.kr | 전자책 **정가 9,900원** · 유페이퍼 출간 준비·심사 중 |
 | ✍️ **금천 블로그** | https://blog.naver.com/ahnjunghyeon | 연재·출간 소식, 소설 뒷이야기 |
 
-## 무료 실무 도구 3종
+## 무료 실무 도구 4종
 
 | 웹앱 | 주소 | 내용 |
 |---|---|---|
 | ① 배달앱 마진 계산기 | https://junggakahn-arch.github.io/geumcheon-apps/margin/ | 판매가·원가·수수료 → 건당 순수익, 실마진율, 손익분기 판매가, 목표 마진 적정 판매가 |
 | ② 금천 사주 무료 맛보기 | https://junggakahn-arch.github.io/geumcheon-apps/saju/ | 만세력 사주팔자(연·월·일·시), 오행 균형, 일간 성향, 2027 키워드 3, 자미두수 명궁·신궁 |
 | ③ 급식·식당 위생·원가 일일 점검표 | https://junggakahn-arch.github.io/geumcheon-apps/hygiene/ | 22항목 점검(원터치 이상없음), 냉장·냉동 온도 판정, 식재료비율, 기기 저장, A4 인쇄·PDF |
+| ④ 병원동행매니저 | https://junggakahn-arch.github.io/geumcheon-apps/companion/ | 매니저 검색·지역 필터, 예약·배차 수락/거절, 결제·정산, 리뷰, 알림, 위치 공유 시뮬레이션, 기기 저장 |
 
 ## 『금천(金泉), 붉은 봉서』
 
@@ -52,10 +53,11 @@
 ## 구조
 
 ```
-index.html             포털 (도구 3종 + 소설 미리보기 카드)
+index.html             포털 (도구 4종 + 소설 미리보기 카드)
 margin/index.html     ① 배달앱 마진 계산기
 saju/index.html       ② 사주 맛보기 (음력 변환 테이블 1930–2045 내장)
 hygiene/index.html    ③ 위생·원가 일일 점검표
+companion/index.html  ④ 병원동행매니저 (검색·예약·배차·결제·정산·리뷰·위치 공유)
 novel/index.html      『금천(金泉), 붉은 봉서』 1~3화 무료 미리보기
 novel/01_cover.png    표지 삽화
 novel/geumcheon_theme.mp3  배경 음악
