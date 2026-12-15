@@ -113,20 +113,21 @@ button{font-family:inherit;cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:1px;font-size:9.5px;font-weight:700;color:#4a2a12;
   background:#ffe8bf;border-radius:5px;padding:1px 4px;white-space:nowrap;line-height:1.35}
 .chip.done{background:#dfe6d8;color:#7d8873;text-decoration:line-through}
-.who{position:relative;z-index:2;font-size:clamp(34px,12vw,50px);line-height:1;margin-bottom:-17px;
+.who{position:relative;z-index:2;font-size:clamp(36px,13vw,52px);line-height:1;margin-bottom:-18px;
   filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.cell.empty .who{filter:none;opacity:.18;font-size:clamp(20px,6.5vw,28px);margin-bottom:-10px}
+.cell.empty .who{filter:grayscale(.5);opacity:.32;font-size:clamp(22px,7vw,30px);margin-bottom:-14px}
 .cell.happy .who{animation:hop .45s ease-out}
 .cell.angry .who{animation:shake .5s ease-in-out}
 @keyframes hop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.16)}100%{transform:translateY(0) scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(4px) rotate(6deg)}80%{transform:translateX(-3px)}}
 .pat{width:58%;max-width:84px;height:4px;border-radius:3px;background:rgba(0,0,0,.42);overflow:hidden;margin-bottom:3px}
 .pat i{display:block;height:100%;width:100%;background:#6ec07a;transition:width .15s linear,background .3s}
-.desk{position:relative;z-index:1;width:90%;max-width:150px;height:34px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 10%,#d9a86b 0%,#a06c3b 40%,#6b4526 74%,#482c15 100%);
-  box-shadow:0 9px 16px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,232,192,.45),inset 0 -9px 12px rgba(0,0,0,.35)}
-.desk::after{content:"";position:absolute;left:6%;right:6%;bottom:-5px;height:9px;border-radius:0 0 50% 50%;
-  background:linear-gradient(#4a2d16,#2e1a0b);box-shadow:0 3px 5px rgba(0,0,0,.4)}
+.desk{position:relative;z-index:1;width:74%;max-width:126px;height:42px;border-radius:11px;
+  background:linear-gradient(#cfa072 0%,#b2814f 45%,#98683c 78%,#7d5330 100%);
+  border:2.5px solid #4a2c15;
+  box-shadow:0 9px 15px rgba(0,0,0,.5),inset 0 3px 5px rgba(255,236,202,.4),inset 0 -9px 12px rgba(0,0,0,.16)}
+.desk::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:10px;border-radius:0 0 40% 40%;
+  background:linear-gradient(#43280f,#2a1808);box-shadow:0 3px 6px rgba(0,0,0,.45)}
 .pay{position:absolute;top:42%;left:50%;transform:translateX(-50%);font-size:14px;font-weight:800;
   color:#ffe07a;text-shadow:0 2px 5px rgba(0,0,0,.85);opacity:0;pointer-events:none;white-space:nowrap;z-index:4}
 .pay.fly{animation:fly 1s ease-out}
