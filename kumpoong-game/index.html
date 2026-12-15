@@ -38,8 +38,10 @@ button{font-family:inherit;cursor:pointer}
 .mny{font-size:10px;color:#c3a67f;display:flex;align-items:baseline;gap:3px}
 .mny b{font-size:16px;font-weight:800;color:#fff3d4;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .sat{display:flex;align-items:center;gap:5px}
-.stars{font-size:12.5px;color:#ffcf5c;letter-spacing:-1px;line-height:1}
-.satn{font-size:10px;color:#c3a67f;font-variant-numeric:tabular-nums}
+.stars{font-size:12.5px;letter-spacing:-1px;line-height:1}
+.stars b,.mstars b{color:#ffcf5c;font-weight:400}
+.stars i,.mstars i{color:#6a512f;font-style:normal;font-weight:400}
+.satn{font-size:10.5px;color:#d6bb95;font-variant-numeric:tabular-nums}
 
 /* 벽 + 간판 */
 .wall{flex:0 0 auto;height:82px;position:relative;border-radius:11px;overflow:hidden;
@@ -695,9 +697,7 @@ function renderHud(force){
     lastHud.sat = S.sat;
     let full = Math.floor(star);
     if (full > 5) full = 5;
-    let str = '';
-    for (let i = 0; i < 5; i++) str += i < full ? '★' : '☆';
-    el.stars.textContent = str;
+    el.stars.innerHTML = '<b>' + '★'.repeat(full) + '</b><i>' + '☆'.repeat(5 - full) + '</i>';
     el.satNum.textContent = star.toFixed(1);
   }
   if (force || lastHud.day !== S.day){
@@ -822,9 +822,11 @@ function starsOf(sat){
   const v = Math.round(sat / 10) / 2;
   let full = Math.floor(v);
   if (full > 5) full = 5;
-  let str = '';
-  for (let i = 0; i < 5; i++) str += i < full ? '★' : '☆';
-  return { str: str, val: v.toFixed(1) };
+  return {
+    str: '★'.repeat(full) + '☆'.repeat(5 - full),
+    html: '<b>' + '★'.repeat(full) + '</b><i>' + '☆'.repeat(5 - full) + '</i>',
+    val: v.toFixed(1)
+  };
 }
 
 function storeCard(){
@@ -868,7 +870,7 @@ function showSettle(net){
   '<div class="mtop">' +
     '<div><div class="t1">DAY ' + S.day + ' 정산</div>' +
     '<div class="t2">오늘 장사 마감</div></div>' +
-    '<div class="mstars">' + s.str + ' ' + s.val + '</div>' +
+    '<div class="mstars">' + s.html + ' ' + s.val + '</div>' +
   '</div>' +
   '<div class="rows">' +
     '<div class="row"><span>매출</span><b>' + (st.sales > 0 ? '+' : '') + fmt(st.sales) + '원</b></div>' +
@@ -895,7 +897,7 @@ function showEnding(){
   '<div class="mtop">' +
     '<div><div class="t1">7일 장사 마감</div>' +
     '<div class="t2">금풍대구탕, 잘 굴러갑니다</div></div>' +
-    '<div class="mstars">' + s.str + ' ' + s.val + '</div>' +
+    '<div class="mstars">' + s.html + ' ' + s.val + '</div>' +
   '</div>' +
   '<p style="font-size:11.5px;color:#6a5440;line-height:1.6;margin:0 0 9px">7일 내내 화구를 달군 사장님, 수고하셨습니다.</p>' +
   '<div class="rows">' +
