@@ -57,14 +57,15 @@ button{font-family:inherit;cursor:pointer}
 .sign.on{animation:neonPulse 2.4s ease-in-out infinite}
 @keyframes neonPulse{0%,100%{box-shadow:0 0 12px rgba(255,170,60,.2),inset 0 0 12px rgba(255,150,40,.1)}
   50%{box-shadow:0 0 24px rgba(255,170,60,.5),inset 0 0 18px rgba(255,150,40,.2)}}
-.hlamp{position:absolute;top:17px;width:10px;height:13px;border-radius:50% 50% 45% 45%;
+.hlamp{position:absolute;top:26px;width:10px;height:13px;border-radius:50% 50% 45% 45%;
   background:radial-gradient(circle at 50% 32%,#ffe3ae,#eaa94f 62%,#a8631e);
   box-shadow:0 0 13px 4px rgba(255,190,110,.28)}
-.hlamp::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:16px;background:rgba(255,220,170,.2)}
-.hlamp.l{left:30px}.hlamp.r{right:30px}
-.hwallframe{position:absolute;top:30px;width:24px;height:18px;border-radius:2px;
-  background:linear-gradient(#f0d9a8,#c9a468);border:2px solid #2e1c0c;opacity:.4;box-shadow:0 2px 3px rgba(0,0,0,.5)}
-.hwallframe.a{left:66px}.hwallframe.b{right:66px}
+.hlamp::before{content:"";position:absolute;left:50%;top:-26px;width:1px;height:26px;background:rgba(255,220,170,.22)}
+.hlamp.l{left:32px}.hlamp.r{right:32px}
+.hwallframe{position:absolute;top:34px;width:26px;height:20px;border-radius:2px;
+  background:radial-gradient(circle at 40% 35%,#4a2f16,#241407);border:2px solid #b9905a;
+  box-shadow:inset 0 0 6px rgba(255,200,120,.22),0 2px 4px rgba(0,0,0,.55);opacity:.85}
+.hwallframe.a{left:70px}.hwallframe.b{right:70px}
 .hall{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:5px 7px 0;gap:5px}
 .kitchen{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .slot{position:relative;height:54px;border:0;border-radius:11px;padding:0 8px;
