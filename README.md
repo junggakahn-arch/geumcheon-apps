@@ -11,6 +11,7 @@
 | 📖 **『금천(金泉), 붉은 봉서』 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/novel/ | **1~3화 무료** · 표지 삽화 · 사극 OST · 야간 먹색 테마 |
 | 👑 **《그림자 제왕록(帝王錄)》 미리보기** | https://junggakahn-arch.github.io/geumcheon-apps/emperor/ | 태종 이방원과 숨은 책사 금천 · **1~3화 무료** · 표지·삽화 4장 · 테마 음원 |
 | 📚 **유페이퍼 작가 홈** | https://geumcheonnovel.upaper.kr | 전자책 **정가 9,900원** · 유페이퍼 출간 준비·심사 중 |
+| 🎮 **금천의 길 — 선택형 게임** | https://junggakahn-arch.github.io/geumcheon-apps/game/ | 붉은 봉서·천명무경 세계관 선택형 스토리 게임 · 장면 16개 · 결말 4종 · 기기 저장 |
 | ✍️ **금천 블로그** | https://blog.naver.com/ahnjunghyeon | 연재·출간 소식, 소설 뒷이야기 |
 
 ## 무료 실무 도구 4종
@@ -65,6 +66,7 @@ emperor/index.html    《그림자 제왕록》 1~3화 무료 미리보기
 emperor/cover.jpg     표지 삽화 (웹용)
 emperor/ep01~03.jpg   1~3화 삽화 (웹용)
 emperor/theme.mp3     테마 음원
+game/index.html       금천의 길 선택형 게임 (장면 16개·결말 4종·localStorage)
 ```
 
 모든 페이지가 **단일 HTML 파일**(CSS·JS 내장)이라 파일 하나만 고치면 바로 반영됩니다. 외부 라이브러리를 쓰지 않습니다(글꼴만 Google Fonts 사용).

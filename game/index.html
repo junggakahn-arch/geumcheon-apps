@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>금천의 길 — 붉은 봉서 선택형 게임</title>
+<meta name="description" content="세조의 궁궐과 청허관을 오가는 금천 세계관 선택형 스토리 게임. 선택마다 무공·지혜·신뢰와 단서가 변하고 결말이 갈립니다.">
+<meta name="theme-color" content="#221b16">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f7f1e6;--ink:#241d17;--sub:#6f6257;--line:#e2d5c0;--gold:#b8862b;--red:#9e2b25;--teal:#2f5d5a}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65;padding-bottom:36px}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+header{background:linear-gradient(165deg,#221b16,#3d2f1e 65%,#5a2320);color:#f8efdf;padding:32px 20px 26px;text-align:center}
+.badge{display:inline-block;font-size:11px;letter-spacing:.2em;color:#d9c39a;border:1px solid rgba(217,195,154,.4);border-radius:20px;padding:4px 12px;margin-bottom:12px}
+header h1{margin:0 0 6px;font-size:27px;letter-spacing:-.02em}
+header p{margin:0;font-size:13px;color:#d8c6a4}
+.stats{display:flex;gap:8px;margin:16px 0 12px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.05em}
+.bar{height:5px;background:#eee3d0;border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
+.scene{background:linear-gradient(180deg,#fffdf8,#fbf4e6);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 4px 14px rgba(60,40,20,.07)}
+.chapter{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--red);margin-bottom:8px}
+.scene h2{margin:0 0 12px;font-size:21px;letter-spacing:-.02em}
+.scene p{margin:0 0 12px;font-size:15.5px}
+.art{height:120px;border-radius:14px;margin-bottom:16px;position:relative;overflow:hidden;background:linear-gradient(180deg,#e9dcc0,#d9c49a 55%,#b89a6b)}
+.art:before{content:"";position:absolute;left:-10%;right:-10%;bottom:-38px;height:90px;background:radial-gradient(ellipse at 30% 100%,#6b543a 0 45%,transparent 46%),radial-gradient(ellipse at 75% 100%,#4a3826 0 50%,transparent 51%)}
+.art:after{content:"";position:absolute;top:16px;right:22px;width:34px;height:34px;border-radius:50%;background:#c33;opacity:.85;box-shadow:0 0 24px rgba(190,40,35,.55)}
+.art.night{background:linear-gradient(180deg,#2b3248,#4a4a5e 60%,#6b5a4a)}
+.art.temple{background:linear-gradient(180deg,#cfdcc8,#a8bfa0 55%,#7d9474)}
+.art.river{background:linear-gradient(180deg,#d8e2dd,#a9c2bb 55%,#6f948c)}
+.choices{display:grid;gap:10px;margin-top:18px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;font-size:15px;font-weight:600;color:var(--ink)}
+.choice:active{transform:scale(.99);border-color:var(--gold)}
+.choice small{display:block;margin-top:3px;font-size:12px;color:var(--sub);font-weight:500}
+.primary{background:var(--red);color:#fff;border:0;border-radius:14px;padding:15px;width:100%;font-size:16px;font-weight:800}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:14px;padding:12px;width:100%;font-weight:700;color:var(--sub);margin-top:10px}
+.log{margin-top:14px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--sub);min-height:44px}
+.log b{color:var(--red)}
+.end{text-align:center;padding:8px 0}
+.end .seal{width:74px;height:74px;margin:6px auto 14px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;letter-spacing:.05em}
+.note{font-size:12px;color:#8b7d6f;line-height:1.7;margin-top:16px;padding:0 4px}
+footer{text-align:center;font-size:11.5px;color:#9a8b7c;margin-top:22px;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">金泉 · GEUMCHEON GAME</div>
+  <h1>금천의 길</h1>
+  <p>붉은 봉서를 둘러싼 선택형 스토리 게임<br>당신의 선택이 무공·지혜·신뢰와 결말을 바꿉니다</p>
+</header>
+<div class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat"><span>무공</span><b id="s-martial">0</b><div class="bar"><i id="b-martial" style="width:0%"></i></div></div>
+    <div class="stat"><span>지혜</span><b id="s-wisdom">0</b><div class="bar"><i id="b-wisdom" style="width:0%"></i></div></div>
+    <div class="stat"><span>신뢰</span><b id="s-trust">0</b><div class="bar"><i id="b-trust" style="width:0%"></i></div></div>
+    <div class="stat"><span>단서</span><b id="s-clue">0</b><div class="bar"><i id="b-clue" style="width:0%"></i></div></div>
+  </div>
+  <main class="scene" id="scene"></main>
+  <div class="log" id="log">선택의 기록이 여기에 남습니다.</div>
+  <p class="note">※ 이 게임은 『금천(金泉), 붉은 봉서』와 『천명무경』 세계관을 바탕으로 한 게임용 오리지널 이야기입니다. 진행 상황은 이 기기의 브라우저에만 저장됩니다.</p>
+  <footer>만든 사람 <b>금천(안중현)</b> · 금천 웹앱<br><a href="../" style="color:#b8862b">금천 웹앱으로 돌아가기</a></footer>
+</div>
+<script>
+var SCENES={
+start:{ch:"프롤로그",art:"",title:"붉은 달이 뜨는 밤",text:["계유년의 가을, 궁궐의 문이 굳게 닫힌 밤이었다. 어린 서리 금천은 필사청 책상 아래에서 붉은 밀랍으로 봉한 서신 한 통을 발견한다.","봉서 겉면에는 단 한 줄. 「이 이름을 지우지 마라.」 그 순간 복도 끝에서 발소리가 다가온다."],choices:[
+ {t:"봉서를 품에 넣고 뒷문으로 빠져나간다",s:"담력과 빠른 발이 필요하다",fx:{martial:1},next:"alley"},
+ {t:"봉서를 제자리에 두고 발소리의 주인을 살핀다",s:"먼저 보고, 나중에 움직인다",fx:{wisdom:1},next:"watch"},
+ {t:"봉서를 열어 내용을 먼저 확인한다",s:"알아야 지킬 수 있다",fx:{clue:1},next:"open"}]},
+alley:{ch:"제1장 · 골목",art:"night",title:"쫓기는 골목",text:["담장을 넘자 검은 복면의 사내 둘이 골목을 막아선다. 그들의 소매에는 붉은 연꽃 문양이 수놓아져 있다.","「그 봉서, 우리 것이다.」 금천의 손이 떨린다."],choices:[
+ {t:"물동이를 엎어 길을 막고 달아난다",s:"싸우지 않고 이기는 법",fx:{wisdom:1},next:"temple"},
+ {t:"주먹을 쥐고 정면으로 맞선다",s:"물러서면 이름도 지워진다",fx:{martial:2},next:"fight"},
+ {t:"봉서를 던지는 척하며 반대쪽으로 뛴다",s:"속임수 한 수",fx:{clue:1},next:"temple"}]},
+watch:{ch:"제1장 · 필사청",art:"night",title:"발소리의 주인",text:["들어온 이는 늙은 상궁이었다. 그녀는 봉서를 보자 얼굴이 하얗게 질렸다.","「그건… 지워진 이름들의 기록이란다. 오늘 밤, 청허관의 등불 아래로 가져가렴.」"],choices:[
+ {t:"상궁의 말을 믿고 청허관으로 향한다",s:"어른의 눈빛은 거짓이 없었다",fx:{trust:2},next:"temple"},
+ {t:"왜 하필 청허관인지 캐묻는다",s:"이유를 알아야 한다",fx:{wisdom:1,clue:1},next:"temple"},
+ {t:"궁 안에 숨길 곳부터 찾는다",s:"밖은 더 위험할 수 있다",fx:{wisdom:1},next:"hide"}]},
+open:{ch:"제1장 · 봉서",art:"",title:"열어 본 이름들",text:["봉서 안에는 이름 스무 개가 적혀 있었다. 마지막 줄에는 아직 먹이 마르지 않은 이름 하나.","「강금천.」 낯선 이름인데, 가슴이 이상하게 뛰었다. 그때 문이 열린다."],choices:[
+ {t:"봉서를 삼키듯 품고 창밖으로 뛰어내린다",s:"이름은 몸으로 지킨다",fx:{martial:1,clue:1},next:"alley"},
+ {t:"이름들을 외워 머릿속에 새긴다",s:"종이는 빼앗겨도 기억은 남는다",fx:{wisdom:2},next:"hide"}]},
+fight:{ch:"제2장 · 맞섬",art:"night",title:"첫 싸움",text:["금천의 주먹은 허공을 갈랐지만, 그 기세에 사내 하나가 주춤했다. 그 틈에 지붕 위에서 목검이 날아와 골목에 꽂힌다.","「아이를 건드리지 마라.」 흰 도포의 노인이 달빛 아래 서 있었다. 수염 없는 맑은 얼굴, 무명이었다."],choices:[
+ {t:"노인 뒤로 물러서며 봉서를 지킨다",s:"강한 자 곁에서 숨을 고른다",fx:{trust:1},next:"temple"},
+ {t:"목검을 집어 들고 노인과 나란히 선다",s:"함께 싸우겠다는 뜻",fx:{martial:2,trust:1},next:"temple"}]},
+hide:{ch:"제2장 · 서고",art:"night",title:"서고의 그림자",text:["서고 깊숙한 곳, 금천은 옛 기록 더미에서 같은 붉은 연꽃 문양이 찍힌 장부를 찾는다.","장부에는 이름 옆에 날짜와 은자 액수가 적혀 있었다. 누군가 이름을 사고팔고 있었다."],choices:[
+ {t:"장부의 한 장을 찢어 증거로 챙긴다",s:"단서는 많을수록 좋다",fx:{clue:2},next:"temple"},
+ {t:"장부 전체를 외우고 제자리에 둔다",s:"흔적을 남기지 않는다",fx:{wisdom:2},next:"temple"}]},
+temple:{ch:"제3장 · 청허관",art:"temple",title:"등불 아래의 아이",text:["청허관 마당, 열두 살 소년 강금천이 목검을 휘두르고 있었다. 봉서의 마지막 이름, 그 아이였다.","무명이 말했다. 「봉서가 너희 둘을 골랐구나. 이제부터는 함께 가야 한다.」"],choices:[
+ {t:"강금천에게 봉서를 보여 주고 솔직히 말한다",s:"숨기면 신뢰는 없다",fx:{trust:2},next:"training"},
+ {t:"먼저 강금천의 검술을 시험해 본다",s:"동행할 자격이 있는지 본다",fx:{martial:1},next:"training"},
+ {t:"무명에게 봉서의 내력을 묻는다",s:"이야기의 시작을 알아야 한다",fx:{wisdom:1,clue:1},next:"story"}]},
+story:{ch:"제3장 · 내력",art:"temple",title:"지워진 이름들의 기록",text:["무명은 등불을 낮추며 말했다. 「권력이 바뀔 때마다 지워지는 이름이 있다. 봉서는 그 이름들을 몰래 기록해 온 자들의 약속이다.」","「붉은 연꽃, 혈련문은 그 기록을 사서 불태우려는 자들이다.」"],choices:[
+ {t:"「그럼 기록을 세상에 알리면 되지 않습니까」",s:"빛 아래에서는 태울 수 없다",fx:{wisdom:1},next:"training"},
+ {t:"「제가 지키겠습니다」",s:"약속은 짧을수록 무겁다",fx:{trust:2},next:"training"}]},
+training:{ch:"제4장 · 수련",art:"temple",title:"새벽 수련",text:["새벽, 청허관 뒤뜰에서 수련이 시작됐다. 강금천은 목검을, 금천은 붓과 기록을 들었다.","무명이 말했다. 「검은 몸을 지키고, 기록은 이름을 지킨다. 둘 다 익혀라.」"],choices:[
+ {t:"강금천과 함께 검술 수련에 매진한다",s:"몸이 먼저다",fx:{martial:2},next:"river"},
+ {t:"기록 정리와 암호 해독하는 법을 익힌다",s:"붓이 무기다",fx:{wisdom:2},next:"river"},
+ {t:"마을 사람들과 어울리며 소문을 모은다",s:"정보는 사람에게서 온다",fx:{trust:1,clue:1},next:"river"}]},
+river:{ch:"제5장 · 강가",art:"river",title:"강가의 전갈",text:["강가에서 만난 뱃사공이 낮은 목소리로 전했다. 「사흘 뒤, 혈련문이 청허관을 친다더군.」","준비할 시간은 사흘. 무엇을 먼저 할 것인가."],choices:[
+ {t:"관아에 알려 도움을 청한다",s:"공권력의 힘을 빌린다",fx:{trust:1},next:"prepare"},
+ {t:"봉서의 사본을 만들어 여러 곳에 숨긴다",s:"원본이 사라져도 기록은 남는다",fx:{wisdom:2,clue:1},next:"prepare"},
+ {t:"함정을 파고 맞서 싸울 준비를 한다",s:"청허관은 물러서지 않는다",fx:{martial:2},next:"prepare"}]},
+prepare:{ch:"제6장 · 준비",art:"temple",title:"사흘의 준비",text:["청허관 사람들은 각자 맡은 일을 했다. 강금천은 도설 여덟 장을 벽에 걸었고, 금천은 봉서의 이름들을 한 자 한 자 옮겨 적었다.","마지막 밤, 무명이 물었다. 「두렵지 않으냐.」"],choices:[
+ {t:"「두렵지만, 이름들을 버릴 순 없습니다」",s:"솔직한 마음이 가장 강하다",fx:{trust:2},next:"attack"},
+ {t:"「검과 붓이 있으니 괜찮습니다」",s:"준비한 만큼 담담하다",fx:{martial:1,wisdom:1},next:"attack"}]},
+attack:{ch:"제7장 · 습격",art:"night",title:"붉은 연꽃의 밤",text:["자정, 혈련문 일곱 명이 청허관 담을 넘었다. 등불이 흔들리고 목검과 진검이 부딪쳤다.","두목이 외쳤다. 「봉서만 내놓으면 목숨은 살려 주마!」"],choices:[
+ {t:"봉서를 들고 종루로 올라가 종을 친다",s:"온 마을을 깨운다",fx:{wisdom:2},next:"bell"},
+ {t:"강금천과 등을 맞대고 싸운다",s:"함께라면 물러서지 않는다",fx:{martial:2},next:"duel"},
+ {t:"사본을 던져 주며 시간을 번다",s:"진짜는 이미 숨겨 두었다",fx:{clue:1,wisdom:1},next:"bell"}]},
+bell:{ch:"제8장 · 종소리",art:"night",title:"깨어난 마을",text:["종소리에 마을 사람들이 횃불을 들고 몰려왔다. 혈련문은 어둠 속으로 물러났지만, 두목이 마지막 말을 남겼다.","「기록은 언젠가 불탄다. 이름도 함께.」"],choices:[
+ {t:"마을 사람들에게 봉서의 존재를 알린다",s:"알려진 기록은 지울 수 없다",fx:{trust:2},next:"choice"},
+ {t:"조용히 봉서를 더 깊은 곳에 숨긴다",s:"아직 때가 아니다",fx:{wisdom:1},next:"choice"}]},
+duel:{ch:"제8장 · 대결",art:"night",title:"목검과 진검",text:["강금천의 목검이 두목의 검을 비껴 쳤다. 금천은 그 틈에 등불 기름을 뿌려 불길을 만들었다.","혈련문은 물러났고, 두목의 가면에 금이 갔다. 그 얼굴은 궁궐에서 본 적 있는 얼굴이었다."],choices:[
+ {t:"두목의 얼굴을 기억해 기록에 남긴다",s:"결정적 단서다",fx:{clue:2},next:"choice"},
+ {t:"다친 강금천을 먼저 돌본다",s:"사람이 먼저다",fx:{trust:2},next:"choice"}]},
+choice:{ch:"제9장 · 갈림길",art:"river",title:"봉서의 운명",text:["새벽이 밝았다. 무명이 봉서를 두 사람 앞에 놓았다.","「이제 정하거라. 이 기록을 세상에 내놓을 것인가, 더 깊이 숨길 것인가, 아니면… 새로운 기록을 이어 쓸 것인가.」"],choices:[
+ {t:"세상에 내놓는다 — 이름들을 되돌린다",s:"빛 아래에서 지킨다",fx:{trust:1},next:"final"},
+ {t:"깊이 숨긴다 — 때를 기다린다",s:"어둠 속에서 지킨다",fx:{wisdom:1},next:"final"},
+ {t:"이어 쓴다 — 새 기록자가 된다",s:"약속을 잇는다",fx:{clue:1},next:"final"}]},
+final:{ch:"최종장",art:"",title:"붉은 달, 다시",text:["결정은 내려졌다. 금천은 봉서를 가슴에 품고 청허관 문을 나섰다.","지워진 이름들의 운명은, 이제 당신의 선택이 쌓아 온 길 위에 있다."],choices:[
+ {t:"결말을 확인한다",s:"무공·지혜·신뢰·단서가 결말을 정합니다",fx:{},next:"__end"}]}
+};
+var ENDINGS=[
+ {id:"guardian",name:"수호자",title:"이름을 지킨 자",need:function(s){return s.martial>=5&&s.trust>=5},text:"검과 마음이 모두 단단했던 금천은 청허관의 수호자가 되었다. 봉서의 이름들은 마을 사람들의 입에 오르내리며 더 이상 지워지지 않았다. 강금천은 스승의 뒤를 이어 목검을 들었고, 두 사람의 이야기는 청허관 등불 아래에서 오래도록 전해졌다."},
+ {id:"scribe",name:"기록자",title:"붓으로 이긴 자",need:function(s){return s.wisdom>=6&&s.clue>=4},text:"금천의 기록은 사본이 되어 온 나라로 퍼졌다. 혈련문은 불태울 수 없는 기록 앞에서 물러났다. 지워졌던 이름들이 하나둘 제자리로 돌아왔고, 금천은 새로운 봉서의 첫 장에 자신의 이름을 적었다."},
+ {id:"wanderer",name:"방랑자",title:"길 위의 등불",need:function(s){return s.trust>=6},text:"금천은 봉서를 품고 길을 떠났다. 마을마다 등불을 켜고 이름들을 읽어 주었다. 사람들은 그를 길 위의 등불이라 불렀고, 강금천은 언젠가 다시 만날 날을 기약하며 청허관을 지켰다."},
+ {id:"shadow",name:"그림자",title:"아직 끝나지 않은 밤",need:function(s){return true},text:"봉서는 깊은 곳에 숨겨졌고, 이름들은 아직 어둠 속에 있다. 그러나 금천은 안다. 기록이 남아 있는 한, 이름은 완전히 지워지지 않는다는 것을. 붉은 달이 다시 뜨는 밤, 이야기는 이어질 것이다."}
+];
+var KEY="geumcheon-game-v1";
+var state=null;
+function fresh(){return {scene:"start",martial:0,wisdom:0,trust:0,clue:0,log:[],done:false,ending:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{var d=localStorage.getItem(KEY);return d?JSON.parse(d):null}catch(e){return null}}
+function renderStats(){
+ var m={martial:8,wisdom:9,trust:9,clue:7};
+ ["martial","wisdom","trust","clue"].forEach(function(k){
+  document.getElementById("s-"+k).textContent=state[k];
+  document.getElementById("b-"+k).style.width=Math.min(100,state[k]/m[k]*100)+"%";
+ });
+}
+function renderLog(){
+ var el=document.getElementById("log");
+ el.innerHTML=state.log.length?state.log.slice(-3).map(function(x){return "· "+x}).join("<br>"):"선택의 기록이 여기에 남습니다.";
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+ renderStats();renderLog();
+ var box=document.getElementById("scene");
+ if(state.done&&state.ending){
+  var e=ENDINGS.filter(function(x){return x.id===state.ending})[0];
+  box.innerHTML='<div class="end"><div class="seal">'+esc(e.name)+'</div><div class="chapter">결말</div><h2>'+esc(e.title)+'</h2><p>'+esc(e.text)+'</p><p>무공 '+state.martial+" · 지혜 "+state.wisdom+" · 신뢰 "+state.trust+" · 단서 "+state.clue+'</p></div><button class="primary" id="again">다시 하기</button><button class="ghost" id="share">결과 문장 복사하기</button>';
+  document.getElementById("again").onclick=function(){state=fresh();save();render()};
+  document.getElementById("share").onclick=function(){
+   var t="금천의 길 결말 「"+e.title+"」 무공 "+state.martial+" 지혜 "+state.wisdom+" 신뢰 "+state.trust+" 단서 "+state.clue+" https://junggakahn-arch.github.io/geumcheon-apps/game/";
+   if(navigator.clipboard)navigator.clipboard.writeText(t);
+   document.getElementById("log").innerHTML="<b>복사했습니다.</b> 붙여넣어 나눠 보세요.";
+  };
+  return;
+ }
+ var sc=SCENES[state.scene];
+ var html='<div class="art '+sc.art+'"></div><div class="chapter">'+esc(sc.ch)+'</div><h2>'+esc(sc.title)+'</h2>';
+ sc.text.forEach(function(p){html+="<p>"+esc(p)+"</p>"});
+ html+='<div class="choices">';
+ sc.choices.forEach(function(c,i){
+  html+='<button class="choice" data-i="'+i+'">'+esc(c.t)+"<small>"+esc(c.s)+"</small></button>";
+ });
+ html+="</div>";
+ if(state.scene!=="start")html+='<button class="ghost" id="restart">처음부터 다시 하기</button>';
+ box.innerHTML=html;
+ var btns=box.querySelectorAll(".choice");
+ btns.forEach(function(b){b.onclick=function(){choose(+b.getAttribute("data-i"))}});
+ var r=document.getElementById("restart");
+ if(r)r.onclick=function(){state=fresh();save();render()};
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function choose(i){
+ var sc=SCENES[state.scene],c=sc.choices[i];
+ var gains=[];
+ Object.keys(c.fx).forEach(function(k){
+  state[k]+=c.fx[k];
+  var label={martial:"무공",wisdom:"지혜",trust:"신뢰",clue:"단서"}[k];
+  gains.push(label+" +"+c.fx[k]);
+ });
+ state.log.push(c.t+(gains.length?" ("+gains.join(", ")+")":""));
+ if(c.next==="__end"){
+  var e=ENDINGS.filter(function(x){return x.need(state)})[0];
+  state.done=true;state.ending=e.id;
+ }else{
+  state.scene=c.next;
+ }
+ save();render();
+}
+state=load()||fresh();
+render();
+</script>
+</body>
+</html>
