@@ -41,14 +41,31 @@ button{font-family:inherit;cursor:pointer}
 .stars{font-size:12.5px;color:#ffcf5c;letter-spacing:-1px;line-height:1}
 .satn{font-size:10px;color:#c3a67f;font-variant-numeric:tabular-nums}
 
-/* ---------- 홀 ---------- */
+/* 벽 + 간판 */
+.wall{flex:0 0 auto;height:82px;position:relative;border-radius:11px;overflow:hidden;
+  background:linear-gradient(#37210f,#4c3018 62%,#3b2311);
+  box-shadow:inset 0 10px 16px rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,210,150,.14),0 2px 6px rgba(0,0,0,.4)}
+.wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(#5d3c21,#2a1809);box-shadow:inset 0 1px 0 rgba(255,210,150,.2)}
+.sign{position:absolute;left:50%;top:11px;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:2px;padding:5px 15px 6px;border-radius:7px;white-space:nowrap;
+  background:linear-gradient(#2b1808,#1a0e04);border:1px solid rgba(255,190,90,.32);
+  box-shadow:0 0 14px rgba(255,170,60,.16),inset 0 0 12px rgba(255,150,40,.08)}
+.sign b{font-size:13px;font-weight:800;letter-spacing:.2em;color:#ffd98a;line-height:1.2;
+  text-shadow:0 0 8px rgba(255,160,50,.9)}
+.sign .sub{font-size:7.5px;letter-spacing:.04em;color:#b98f55;line-height:1.2}
+.sign.on{animation:neonPulse 2.4s ease-in-out infinite}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 12px rgba(255,170,60,.2),inset 0 0 12px rgba(255,150,40,.1)}
+  50%{box-shadow:0 0 24px rgba(255,170,60,.5),inset 0 0 18px rgba(255,150,40,.2)}}
+.hlamp{position:absolute;top:17px;width:10px;height:13px;border-radius:50% 50% 45% 45%;
+  background:radial-gradient(circle at 50% 32%,#ffe3ae,#eaa94f 62%,#a8631e);
+  box-shadow:0 0 13px 4px rgba(255,190,110,.28)}
+.hlamp::before{content:"";position:absolute;left:50%;top:-16px;width:1px;height:16px;background:rgba(255,220,170,.2)}
+.hlamp.l{left:30px}.hlamp.r{right:30px}
+.hwallframe{position:absolute;top:30px;width:24px;height:18px;border-radius:2px;
+  background:linear-gradient(#f0d9a8,#c9a468);border:2px solid #2e1c0c;opacity:.4;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.hwallframe.a{left:66px}.hwallframe.b{right:66px}
 .hall{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:5px 7px 0;gap:5px}
-.neon{flex:0 0 auto;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;
-  font-size:9.5px;letter-spacing:.18em;color:#ffcf7a;background:linear-gradient(#2a1708,#1c0f05);
-  border:1px solid rgba(255,190,90,.22);text-shadow:0 0 6px rgba(255,170,60,.85);overflow:hidden;position:relative;white-space:nowrap}
-.neon .sub{font-size:8px;letter-spacing:.02em;color:#b98f55;text-shadow:none}
-.neon.on{animation:neonPulse 2.4s ease-in-out infinite}
-@keyframes neonPulse{0%,100%{box-shadow:0 0 0 rgba(255,170,60,0)}50%{box-shadow:0 0 12px rgba(255,170,60,.35)}}
 .kitchen{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .slot{position:relative;height:54px;border:0;border-radius:11px;padding:0 8px;
   background:linear-gradient(#5c3a21,#3a2413);color:#f0dcc0;display:flex;align-items:center;gap:7px;
@@ -79,28 +96,14 @@ button{font-family:inherit;cursor:pointer}
                    radial-gradient(120% 90% at 50% 8%,rgba(255,190,120,.09),rgba(0,0,0,0) 60%),
                    linear-gradient(#54351d,#38220f);
   box-shadow:inset 0 0 26px rgba(0,0,0,.5)}
-.cell{position:relative;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;
-  padding:6px 4px 14px;overflow:hidden;transition:background .3s;background-color:rgba(255,220,170,.02)}
-.cell::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;
-  background:linear-gradient(#4b2f18,#5c3b20 62%,#50331b);
-  border-bottom:2px solid rgba(0,0,0,.28);
-  box-shadow:inset 0 -8px 12px rgba(0,0,0,.18),inset 0 6px 10px rgba(255,190,120,.05)}
-.cell .lamp{position:absolute;top:22px;left:14px;width:9px;height:12px;border-radius:50% 50% 45% 45%;z-index:1;
-  background:radial-gradient(circle at 50% 32%,#ffe3ae,#eaa94f 62%,#a8631e);
-  box-shadow:0 0 12px 4px rgba(255,190,110,.3);opacity:.9}
-.cell .lamp::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:rgba(255,220,170,.18)}
-.cell .frame{position:absolute;top:32px;right:16px;width:26px;height:20px;border-radius:3px;z-index:1;
-  background:linear-gradient(#f3ddae,#c9a468);border:2px solid #3a2410;opacity:.45;
-  box-shadow:0 2px 3px rgba(0,0,0,.45)}
-.cell.empty{background-color:rgba(0,0,0,.08);filter:saturate(.92)}
-.cell:nth-child(n+3)::before{display:none}
-.cell:nth-child(n+3) .lamp,.cell:nth-child(n+3) .frame{display:none}
-.cell:nth-child(n+3){justify-content:center;padding-bottom:6px}
+.cell{position:relative;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  padding:8px 6px;overflow:hidden;transition:background .3s;
+  background-image:radial-gradient(120% 72% at 50% 92%,rgba(255,190,120,.11),rgba(255,190,120,0) 68%);
+  background-color:rgba(255,220,170,.025)}
+.cell.empty{background-color:rgba(0,0,0,.07);filter:saturate(.92)}
 .grp{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
-.cell.happy{background:rgba(255,205,90,.16)}
-.cell.angry{background:rgba(200,60,40,.16)}
-.cell.happy::before{background:linear-gradient(#543a1e,#6a4726 62%,#5a3a1d)}
-.cell.angry::before{background:linear-gradient(#4a2418,#5e2e1e 62%,#4f2718)}
+.cell.happy{background:rgba(255,205,90,.14)}
+.cell.angry{background:rgba(200,60,40,.14)}
 .bub{max-width:98%;background:#fffaf0;border-radius:9px;padding:3px 6px;position:relative;margin-bottom:3px;
   box-shadow:0 2px 5px rgba(0,0,0,.32);display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:0}
 .bub::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
@@ -243,7 +246,11 @@ button{font-family:inherit;cursor:pointer}
   </header>
 
   <main class="hall">
-    <div class="neon" id="neon">금 풍 대 구 탕 <span class="sub" id="neonSub">확 풀고 싶을 때</span></div>
+    <div class="wall">
+      <div class="sign" id="neon"><b>금풍대구탕</b><span class="sub" id="neonSub">확 풀고 싶을 때</span></div>
+      <div class="hlamp l"></div><div class="hlamp r"></div>
+      <div class="hwallframe a"></div><div class="hwallframe b"></div>
+    </div>
     <div class="kitchen">
       <button class="slot" id="slot0" aria-label="화구 1"></button>
       <button class="slot" id="slot1" aria-label="화구 2"></button>
@@ -400,8 +407,7 @@ function buildFloor(){
   for (let i = 0; i < 4; i++){
     const c = document.createElement('div');
     c.className = 'cell empty';
-    c.innerHTML = '<div class="lamp"></div><div class="frame"></div>' +
-                  '<div class="grp">' +
+    c.innerHTML = '<div class="grp">' +
                     '<div class="pat"><i></i></div>' +
                     '<div class="bub"><span class="bs"></span></div>' +
                     '<div class="who">🪑</div>' +
