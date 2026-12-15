@@ -79,18 +79,25 @@ button{font-family:inherit;cursor:pointer}
                    radial-gradient(120% 90% at 50% 8%,rgba(255,190,120,.09),rgba(0,0,0,0) 60%),
                    linear-gradient(#54351d,#38220f);
   box-shadow:inset 0 0 26px rgba(0,0,0,.5)}
-.cell{position:relative;border-radius:10px;display:flex;align-items:center;justify-content:center;
-  padding:6px 4px;overflow:hidden;transition:background .3s;
-  background-image:radial-gradient(120% 70% at 50% 96%,rgba(255,190,120,.1),rgba(255,190,120,0) 65%);
-  background-color:rgba(255,220,170,.025)}
-.cell .lamp{position:absolute;top:10px;left:12px;width:9px;height:12px;border-radius:50% 50% 45% 45%;
+.cell{position:relative;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;
+  padding:6px 4px 14px;overflow:hidden;transition:background .3s;background-color:rgba(255,220,170,.02)}
+.cell::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;
+  background:linear-gradient(#4b2f18,#5c3b20 62%,#50331b);
+  border-bottom:2px solid rgba(0,0,0,.28);
+  box-shadow:inset 0 -8px 12px rgba(0,0,0,.18),inset 0 6px 10px rgba(255,190,120,.05)}
+.cell .lamp{position:absolute;top:22px;left:14px;width:9px;height:12px;border-radius:50% 50% 45% 45%;z-index:1;
   background:radial-gradient(circle at 50% 32%,#ffe3ae,#eaa94f 62%,#a8631e);
-  box-shadow:0 0 10px 3px rgba(255,190,110,.26);opacity:.8}
-.cell .lamp::before{content:"";position:absolute;left:50%;top:-11px;width:1px;height:11px;background:rgba(255,220,170,.2)}
-.cell.empty{background-color:rgba(0,0,0,.1);filter:saturate(.9)}
-.grp{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
-.cell.happy{background:rgba(255,205,90,.2)}
-.cell.angry{background:rgba(200,60,40,.22)}
+  box-shadow:0 0 12px 4px rgba(255,190,110,.3);opacity:.9}
+.cell .lamp::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:rgba(255,220,170,.18)}
+.cell .frame{position:absolute;top:32px;right:16px;width:26px;height:20px;border-radius:3px;z-index:1;
+  background:linear-gradient(#f3ddae,#c9a468);border:2px solid #3a2410;opacity:.45;
+  box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.cell.empty{background-color:rgba(0,0,0,.08);filter:saturate(.92)}
+.grp{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%}
+.cell.happy{background:rgba(255,205,90,.16)}
+.cell.angry{background:rgba(200,60,40,.16)}
+.cell.happy::before{background:linear-gradient(#543a1e,#6a4726 62%,#5a3a1d)}
+.cell.angry::before{background:linear-gradient(#4a2418,#5e2e1e 62%,#4f2718)}
 .bub{max-width:98%;background:#fffaf0;border-radius:9px;padding:3px 6px;position:relative;margin-bottom:3px;
   box-shadow:0 2px 5px rgba(0,0,0,.32);display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:0}
 .bub::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
@@ -100,20 +107,20 @@ button{font-family:inherit;cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:1px;font-size:8.5px;font-weight:700;color:#4a2a12;
   background:#ffe8bf;border-radius:5px;padding:1px 3px;white-space:nowrap;line-height:1.35}
 .chip.done{background:#dfe6d8;color:#7d8873;text-decoration:line-through}
-.who{position:relative;z-index:2;font-size:clamp(26px,9.5vw,40px);line-height:1;margin-bottom:-13px;
+.who{position:relative;z-index:2;font-size:clamp(30px,10.5vw,44px);line-height:1;margin-bottom:-15px;
   filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.cell.empty .who{filter:none;opacity:.2;font-size:clamp(17px,5.5vw,24px);margin-bottom:-8px}
+.cell.empty .who{filter:none;opacity:.18;font-size:clamp(18px,6vw,26px);margin-bottom:-9px}
 .cell.happy .who{animation:hop .45s ease-out}
 .cell.angry .who{animation:shake .5s ease-in-out}
 @keyframes hop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-8px) scale(1.16)}100%{transform:translateY(0) scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(4px) rotate(6deg)}80%{transform:translateX(-3px)}}
 .pat{width:58%;max-width:84px;height:4px;border-radius:3px;background:rgba(0,0,0,.42);overflow:hidden;margin-bottom:3px}
 .pat i{display:block;height:100%;width:100%;background:#6ec07a;transition:width .15s linear,background .3s}
-.desk{position:relative;z-index:1;width:86%;max-width:124px;height:27px;border-radius:50%;
+.desk{position:relative;z-index:1;width:88%;max-width:136px;height:30px;border-radius:50%;
   background:radial-gradient(ellipse at 50% 12%,#d3a065 0%,#a06c3b 38%,#6b4526 72%,#4b2e16 100%);
-  box-shadow:0 7px 12px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,232,192,.45),inset 0 -8px 10px rgba(0,0,0,.35)}
-.pay{position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;
-  color:#ffe07a;text-shadow:0 2px 5px rgba(0,0,0,.85);opacity:0;pointer-events:none;white-space:nowrap}
+  box-shadow:0 8px 14px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,232,192,.45),inset 0 -8px 10px rgba(0,0,0,.35)}
+.pay{position:absolute;top:42%;left:50%;transform:translateX(-50%);font-size:14px;font-weight:800;
+  color:#ffe07a;text-shadow:0 2px 5px rgba(0,0,0,.85);opacity:0;pointer-events:none;white-space:nowrap;z-index:4}
 .pay.fly{animation:fly 1s ease-out}
 @keyframes fly{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}
  18%{opacity:1;transform:translate(-50%,0) scale(1.06)}
@@ -388,7 +395,7 @@ function buildFloor(){
   for (let i = 0; i < 4; i++){
     const c = document.createElement('div');
     c.className = 'cell empty';
-    c.innerHTML = '<div class="lamp"></div>' +
+    c.innerHTML = '<div class="lamp"></div><div class="frame"></div>' +
                   '<div class="grp">' +
                     '<div class="pat"><i></i></div>' +
                     '<div class="bub"><span class="bs"></span></div>' +
@@ -445,7 +452,7 @@ function toast(msg){
 
 /* ---------------- 게임 로직 ---------------- */
 function patienceOf(){ return (20 + 4.6 * S.up.chair) * (1 - 0.025 * (S.day - 1)); }
-function spawnInterval(){ return Math.max(1.9, 5.6 - 0.45 * (S.day - 1)); }
+function spawnInterval(){ return Math.max(2.2, 6.0 - 0.5 * (S.day - 1)); }
 
 // 손님이 필요로 하는 요리가 남아 있는지
 function anyoneWants(id){
@@ -716,6 +723,7 @@ function renderCells(force){
         d.el.className = 'cell empty';
         d.who.textContent = '🪑';
         d.bs.innerHTML = '';
+        d.pay.textContent = '';
         d.pat.style.visibility = 'hidden';
         d.pf.style.width = '0%';
       }
