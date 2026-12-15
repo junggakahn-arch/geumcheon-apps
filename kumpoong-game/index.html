@@ -471,16 +471,17 @@ function anyoneWants(id){
     return c && !c.leaving && c.served.indexOf(id) < 0 && c.order.indexOf(id) >= 0;
   });
 }
-// 주인을 잃은 요리는 화구에서 치운다
-function sweepingSlots(){
-  let swept = false;
+// 주인을 잃은 요리는 12초 뒤 정리한다
+function orphanTick(dt){
   S.slots.forEach(function(s){
-    if (s.item && (s.state === 'cooking' || s.state === 'ready') && !anyoneWants(s.item)){
-      s.state = 'idle'; s.item = null; s.t = 0; s.dur = 0;
-      swept = true;
+    if (s.state !== 'ready') return;
+    if (anyoneWants(s.item)){ s.cool = 0; return; }
+    s.cool = (s.cool || 0) + dt;
+    if (s.cool > 12){
+      toast('식은 ' + ITEMS[s.item].short + '을(를) 버렸습니다');
+      s.state = 'idle'; s.item = null; s.t = 0; s.dur = 0; s.cool = 0;
     }
   });
-  if (swept) toast('손님이 떠나 요리를 버렸습니다');
 }
 
 function addCustomer(){
@@ -611,7 +612,6 @@ function angryLeave(i){
   S.sat = Math.max(0, S.sat - 6);
   S.stats.angry += 1;
   Sound.angry();
-  sweepingSlots();
   renderCells(true);
   renderHud(true);
 }
@@ -668,9 +668,10 @@ function update(dt){
     const s = S.slots[i];
     if (s.state === 'cooking'){
       s.t += dt;
-      if (s.t >= s.dur){ s.t = s.dur; s.state = 'ready'; Sound.ready(); }
+      if (s.t >= s.dur){ s.t = s.dur; s.state = 'ready'; s.cool = 0; Sound.ready(); }
     }
   }
+  orphanTick(dt);
 }
 
 /* ---------------- 렌더 ---------------- */
@@ -762,7 +763,7 @@ let lastSlots = ['', ''];
 function renderSlots(){
   for (let i = 0; i < 2; i++){
     const s = S.slots[i], node = slotEls[i];
-    const key = s.state + '|' + (s.item || '');
+    const key = s.state + '|' + (s.item || '') + '|' + (s.state === 'ready' && anyoneWants(s.item) ? '1' : '0');
     if (lastSlots[i] !== key){
       lastSlots[i] = key;
       if (s.state === 'idle'){
@@ -776,8 +777,10 @@ function renderSlots(){
           '<div class="steam"><i></i><i></i><i></i></div>';
       } else {
         node.className = 'slot ready';
+        const want = anyoneWants(s.item);
         node.innerHTML = '<span class="pot">' + ITEMS[s.item].emoji + '</span>' +
-          '<div class="mk"><b>' + ITEMS[s.item].short + '</b><span>탭해서 서빙!</span></div>';
+          '<div class="mk"><b>' + ITEMS[s.item].short + '</b><span>' +
+          (want ? '탭해서 서빙!' : '손님 없음 · 곪 정리') + '</span></div>';
       }
     }
     if (s.state === 'cooking'){
