@@ -461,8 +461,8 @@ function toast(msg){
 }
 
 /* ---------------- 게임 로직 ---------------- */
-function patienceOf(){ return (20 + 4.6 * S.up.chair) * (1 - 0.025 * (S.day - 1)); }
-function spawnInterval(){ return Math.max(2.2, 6.0 - 0.5 * (S.day - 1)); }
+function patienceOf(){ return (24 + 5 * S.up.chair) * (1 - 0.025 * (S.day - 1)); }
+function spawnInterval(){ return Math.max(3.0, 6.6 - 0.6 * (S.day - 1)); }
 
 // 손님이 필요로 하는 요리가 남아 있는지
 function anyoneWants(id){
@@ -585,7 +585,7 @@ function serve(si){
     S.stats.tips += tip;
     S.stats.served += 1;
     S.money += total + tip;
-    S.sat = Math.min(100, S.sat + 2.6);
+    S.sat = Math.min(100, S.sat + 3.0);
     c.mood = 'happy';
     c.leaving = true;
     c.leaveT = 0.85;
@@ -607,7 +607,7 @@ function angryLeave(i){
   c.leaving = true;
   c.leaveT = 0.75;
   c.pat = 0;
-  S.sat = Math.max(0, S.sat - 8);
+  S.sat = Math.max(0, S.sat - 6);
   S.stats.angry += 1;
   Sound.angry();
   sweepingSlots();
@@ -867,8 +867,8 @@ function showSettle(net){
     '<div class="mstars">' + s.str + ' ' + s.val + '</div>' +
   '</div>' +
   '<div class="rows">' +
-    '<div class="row"><span>매출</span><b>+' + fmt(st.sales) + '원</b></div>' +
-    '<div class="row"><span>팁</span><b>+' + fmt(st.tips) + '원</b></div>' +
+    '<div class="row"><span>매출</span><b>' + (st.sales > 0 ? '+' : '') + fmt(st.sales) + '원</b></div>' +
+    '<div class="row"><span>팁</span><b>' + (st.tips > 0 ? '+' : '') + fmt(st.tips) + '원</b></div>' +
     '<div class="row"><span>재료 지출</span><b class="' + (st.cost > 0 ? 'minus' : '') + '">' + (st.cost > 0 ? '-' : '') + fmt(st.cost) + '원</b></div>' +
     '<div class="row net"><span>순이익</span><b class="' + (net < 0 ? 'neg' : '') + '">' + (net < 0 ? '' : '+') + fmt(net) + '원</b></div>' +
   '</div>' +
@@ -895,8 +895,8 @@ function showEnding(){
   '</div>' +
   '<p style="font-size:11.5px;color:#6a5440;line-height:1.6;margin:0 0 9px">7일 내내 화구를 달군 사장님, 수고하셨습니다.</p>' +
   '<div class="rows">' +
-    '<div class="row"><span>7일 총매출</span><b>+' + fmt(t.sales) + '원</b></div>' +
-    '<div class="row"><span>팁 수입</span><b>+' + fmt(t.tips) + '원</b></div>' +
+    '<div class="row"><span>7일 총매출</span><b>' + (t.sales > 0 ? '+' : '') + fmt(t.sales) + '원</b></div>' +
+    '<div class="row"><span>팁 수입</span><b>' + (t.tips > 0 ? '+' : '') + fmt(t.tips) + '원</b></div>' +
     '<div class="row"><span>재료 지출</span><b class="' + (t.cost > 0 ? 'minus' : '') + '">' + (t.cost > 0 ? '-' : '') + fmt(t.cost) + '원</b></div>' +
     '<div class="row net"><span>총 순이익</span><b class="' + (net < 0 ? 'neg' : '') + '">' + (net < 0 ? '' : '+') + fmt(net) + '원</b></div>' +
   '</div>' +
