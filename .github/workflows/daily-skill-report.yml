@@ -1,0 +1,48 @@
+name: daily-skill-report
+
+# 무료 조건: GitHub Actions 무료 실행 (퍼블릭 저장소 무제한).
+# 00:00 UTC = 09:00 KST, 매일.
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-skill-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run daily collection, analysis, report, install, upload
+        working-directory: skill-report
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: python scripts/run_daily.py
+
+      - name: Commit report and installed skills
+        run: |
+          git config user.name "skill-vault-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add skill-report/reports skill-report/skills skill-report/candidates_snapshot.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "daily skill report $(date -u +%F)"
+            git push
+          fi
