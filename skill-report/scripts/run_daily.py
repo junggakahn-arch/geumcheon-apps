@@ -236,7 +236,9 @@ def install_skills(ranked, dest_dir="skills", github_token=None, max_install=3):
         repo = str(repo)
         name = repo.split("/")[-1]
         try:
-            tree = http_json(f"{GITHUB_API}/repos/{repo}/git/trees/HEAD?recursive=1", headers=headers)
+            repo_info = http_json(f"{GITHUB_API}/repos/{repo}", headers=headers)
+            ref = repo_info.get("default_branch") or "main"
+            tree = http_json(f"{GITHUB_API}/repos/{repo}/git/trees/{ref}?recursive=1", headers=headers)
         except Exception as exc:
             print(f"warn: cannot read tree of {repo}: {exc}", file=sys.stderr)
             continue
@@ -249,7 +251,8 @@ def install_skills(ranked, dest_dir="skills", github_token=None, max_install=3):
         for path in skill_files:
             try:
                 req = urllib.request.Request(
-                    f"https://raw.githubusercontent.com/{repo}/HEAD/{path}", headers=headers)
+                    f"https://raw.githubusercontent.com/{repo}/{ref}/{path}",
+                    headers={"User-Agent": "skill-vault-bot"})
                 with urllib.request.urlopen(req, timeout=30) as resp:
                     content = resp.read()
             except Exception as exc:
